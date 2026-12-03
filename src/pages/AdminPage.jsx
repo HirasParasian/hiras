@@ -1962,8 +1962,10 @@ export default function AdminPage() {
                     Catatan Teknis / Case Study (Opsional)
                   </label>
                   <TiptapEditor
-                    value={projectForm.content}
+                    key={editingProjectId || 'new-project'}
+                    content={projectForm.content}
                     onChange={(html) => setProjectForm({ ...projectForm, content: html })}
+                    placeholder="Tuliskan latar belakang, arsitektur, tantangan teknis, atau hasil dari proyek ini..."
                   />
                 </div>
 
