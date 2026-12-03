@@ -5,6 +5,7 @@ import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AnalyticsTracker from './components/AnalyticsTracker';
+import MarginKoalaTrees from './components/MarginKoalaTrees';
 import { Loader2 } from 'lucide-react';
 
 // Lazy-loaded Pages for optimal performance
@@ -57,6 +58,7 @@ export default function App() {
               </Suspense>
             </main>
             <Footer />
+            <MarginKoalaTrees />
           </div>
         </Router>
       </AuthProvider>
