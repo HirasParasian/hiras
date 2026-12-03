@@ -260,18 +260,24 @@ export default function BooksPage() {
 
       {/* Book Detail Modal */}
       {selectedBook && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden p-6 max-h-[90vh] overflow-y-auto">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Detail buku ${selectedBook.title}`}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-lg rounded-2xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-[0_12px_32px_rgba(24,24,27,0.18)] overflow-hidden p-6 max-h-[90vh] overflow-y-auto">
             <button
               type="button"
               onClick={() => setSelectedBook(null)}
-              className="absolute top-4 right-4 p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+              aria-label="Tutup detail buku"
+              className="absolute top-4 right-4 min-w-[44px] min-h-[44px] sm:min-w-0 sm:min-h-0 sm:p-1.5 flex items-center justify-center rounded-lg text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
             >
-              <X size={18} />
+              <X size={18} aria-hidden="true" />
             </button>
 
             <div className="flex flex-col sm:flex-row gap-5 items-start">
-              <div className="w-28 sm:w-36 aspect-[3/4] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-700 shadow-md">
+              <div className="w-28 sm:w-36 aspect-[3/4] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-700">
                 <img
                   src={selectedBook.cover || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80'}
                   alt={selectedBook.title}
@@ -281,18 +287,18 @@ export default function BooksPage() {
 
               <div className="space-y-2 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="text-xs font-mono font-medium text-blue-600 dark:text-blue-400">
+                  <span className="text-xs font-mono font-medium text-orange-700 dark:text-orange-400">
                     {selectedBook.genre}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                  <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-300 border border-orange-200/70 dark:border-orange-900">
                     {selectedBook.status}
                   </span>
                 </div>
 
-                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 leading-snug pr-6">
                   {selectedBook.title}
                 </h2>
-                <p className="text-xs text-slate-500">Penulis: {selectedBook.author}</p>
+                <p className="text-xs text-zinc-600 dark:text-zinc-400">Penulis: {selectedBook.author}</p>
 
                 <div className="flex items-center gap-1 py-1">
                   {[1, 2, 3, 4, 5].map((s) => (
@@ -302,19 +308,19 @@ export default function BooksPage() {
                       className={
                         s <= (selectedBook.rating || 5)
                           ? 'fill-amber-400 text-amber-400'
-                          : 'text-slate-300 dark:text-slate-700'
+                          : 'text-zinc-300 dark:text-zinc-700'
                       }
                     />
                   ))}
-                  <span className="text-xs text-slate-400 ml-1.5 font-mono">
+                  <span className="text-xs text-zinc-600 dark:text-zinc-400 ml-1.5 font-mono">
                     ({selectedBook.rating || 5}/5)
                   </span>
                 </div>
 
                 {/* Details format */}
-                <div className="space-y-1 text-xs text-slate-600 dark:text-slate-300 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="space-y-1 text-xs text-zinc-700 dark:text-zinc-300 pt-2 border-t border-zinc-100 dark:border-zinc-800">
                   <div className="flex items-center gap-1.5">
-                    <span className="text-slate-400">Format:</span>
+                    <span className="text-zinc-500 dark:text-zinc-400">Format:</span>
                     <span className="font-medium capitalize">{selectedBook.format || 'Buku Fisik'}</span>
                   </div>
 
@@ -322,16 +328,16 @@ export default function BooksPage() {
                     <>
                       {selectedBook.publisher && (
                         <div className="flex items-center gap-1.5">
-                          <Building size={12} className="text-slate-400" />
-                          <span className="text-slate-400">Penerbit:</span>
+                          <Building size={12} className="text-zinc-500" aria-hidden="true" />
+                          <span className="text-zinc-500 dark:text-zinc-400">Penerbit:</span>
                           <span>{selectedBook.publisher}</span>
                         </div>
                       )}
                       {selectedBook.location && (
                         <div className="flex items-center gap-1.5">
-                          <MapPin size={12} className="text-blue-500" />
-                          <span className="text-slate-400">Lokasi:</span>
-                          <span className="font-medium text-blue-600 dark:text-blue-400">
+                          <MapPin size={12} className="text-orange-700 dark:text-orange-400" aria-hidden="true" />
+                          <span className="text-zinc-500 dark:text-zinc-400">Lokasi:</span>
+                          <span className="font-medium text-orange-700 dark:text-orange-400">
                             {selectedBook.location}
                           </span>
                         </div>
@@ -344,11 +350,11 @@ export default function BooksPage() {
                           href={selectedBook.onlineUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 text-xs font-medium hover:underline"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 text-xs font-medium hover:underline"
                         >
-                          <Globe size={13} />
+                          <Globe size={13} aria-hidden="true" />
                           <span>Buka Tautan Buku Online</span>
-                          <ExternalLink size={11} />
+                          <ExternalLink size={11} aria-hidden="true" />
                         </a>
                       </div>
                     )
@@ -359,9 +365,9 @@ export default function BooksPage() {
 
             {/* Notes Section */}
             {selectedBook.notes && (
-              <div className="mt-5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-800 text-xs leading-relaxed text-slate-700 dark:text-slate-300">
-                <span className="font-semibold block mb-1 text-slate-900 dark:text-slate-100">
-                  Catatan Pribadi & Pelajaran Utama:
+              <div className="mt-5 p-3.5 rounded-xl bg-[#f9f8f6] dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 text-xs leading-relaxed text-zinc-700 dark:text-zinc-300">
+                <span className="font-semibold block mb-1 text-zinc-900 dark:text-zinc-100">
+                  Catatan Pribadi &amp; Pelajaran Utama:
                 </span>
                 <p className="italic">"{selectedBook.notes}"</p>
               </div>

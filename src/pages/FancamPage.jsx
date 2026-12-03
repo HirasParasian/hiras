@@ -204,8 +204,8 @@ export default function FancamPage() {
       {/* HEADER SECTION                             */}
       {/* ========================================== */}
       <section className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-fuchsia-50 text-fuchsia-700 dark:bg-fuchsia-950/60 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-fuchsia-900 shadow-xs">
-          <Film size={14} className="text-fuchsia-600 dark:text-fuchsia-400" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-900 shadow-xs">
+          <Film size={14} className="text-rose-700 dark:text-rose-400" />
           <span>Arsip Fancam Konser</span>
         </div>
 
@@ -221,7 +221,7 @@ export default function FancamPage() {
         {/* Quick Stats Pill */}
         <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-200 dark:border-slate-800 max-w-xl">
           <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-xs">
-            <span className="block text-2xl font-bold font-mono text-fuchsia-600 dark:text-fuchsia-400">
+            <span className="block text-2xl font-bold font-mono text-rose-700 dark:text-rose-400">
               {concerts.length}
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400">Event Konser</span>
@@ -254,7 +254,7 @@ export default function FancamPage() {
               placeholder="Cari lagu, nama artis (Sal Priadi...), konser, atau venue..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
+              className="w-full pl-9 pr-4 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
           </div>
 
@@ -264,7 +264,7 @@ export default function FancamPage() {
               type="button"
               onClick={() => setViewMode('events')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${viewMode === 'events'
-                ? 'bg-white dark:bg-slate-900 text-fuchsia-600 dark:text-fuchsia-400 shadow-xs font-semibold'
+                ? 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-400 shadow-xs font-semibold'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
             >
@@ -276,7 +276,7 @@ export default function FancamPage() {
               type="button"
               onClick={() => setViewMode('artists')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${viewMode === 'artists'
-                ? 'bg-white dark:bg-slate-900 text-fuchsia-600 dark:text-fuchsia-400 shadow-xs font-semibold'
+                ? 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-400 shadow-xs font-semibold'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
             >
@@ -288,7 +288,7 @@ export default function FancamPage() {
               type="button"
               onClick={() => setViewMode('videos')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all ${viewMode === 'videos'
-                ? 'bg-white dark:bg-slate-900 text-fuchsia-600 dark:text-fuchsia-400 shadow-xs font-semibold'
+                ? 'bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-400 shadow-xs font-semibold'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
             >
@@ -310,7 +310,7 @@ export default function FancamPage() {
               type="button"
               onClick={() => setSelectedArtist('Semua')}
               className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer ${selectedArtist === 'Semua'
-                ? 'bg-fuchsia-600 text-white shadow-xs font-semibold'
+                ? 'bg-rose-700 text-white shadow-xs font-semibold'
                 : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300'
                 }`}
             >
@@ -323,13 +323,13 @@ export default function FancamPage() {
                 type="button"
                 onClick={() => setSelectedArtist(artistName)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${selectedArtist === artistName
-                  ? 'bg-fuchsia-600 text-white shadow-xs font-semibold'
+                  ? 'bg-rose-700 text-white shadow-xs font-semibold'
                   : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300'
                   }`}
               >
                 <span>{artistName}</span>
                 <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${selectedArtist === artistName
-                  ? 'bg-fuchsia-700 text-fuchsia-100'
+                  ? 'bg-rose-800 text-rose-100'
                   : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                   }`}>
                   {artistCounts[artistName]}
@@ -345,12 +345,12 @@ export default function FancamPage() {
       {/* ========================================== */}
       {loading ? (
         <div className="py-20 text-center text-xs text-slate-500 flex flex-col items-center justify-center gap-2">
-          <Loader2 size={24} className="animate-spin text-fuchsia-500" />
+          <Loader2 size={24} className="animate-spin text-rose-500" />
           <span>Memuat data arsip konser...</span>
         </div>
       ) : concerts.length === 0 ? (
         <div className="py-20 text-center rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-8 space-y-3 bg-white/50 dark:bg-slate-900/50">
-          <div className="w-14 h-14 rounded-2xl bg-fuchsia-50 dark:bg-fuchsia-950/60 border border-fuchsia-200 dark:border-fuchsia-900 mx-auto flex items-center justify-center text-fuchsia-600 dark:text-fuchsia-400 shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-900 mx-auto flex items-center justify-center text-rose-700 dark:text-rose-400 shadow-xs">
             <Film size={26} />
           </div>
           <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
@@ -377,7 +377,7 @@ export default function FancamPage() {
                   setSearch('');
                   setSelectedArtist('Semua');
                 }}
-                className="mt-3 text-xs text-fuchsia-600 dark:text-fuchsia-400 underline"
+                className="mt-3 text-xs text-rose-700 dark:text-rose-400 underline"
               >
                 Reset Semua Filter
               </button>
@@ -395,7 +395,7 @@ export default function FancamPage() {
                   <Link
                     key={event.id}
                     to={concertUrl}
-                    className="group flex flex-col rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-xl hover:border-fuchsia-500/50 dark:hover:border-fuchsia-500/50 transition-all duration-300"
+                    className="group flex flex-col rounded-3xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-900 overflow-hidden shadow-sm hover:shadow-xl hover:border-rose-500/50 dark:hover:border-rose-500/50 transition-all duration-300"
                   >
                     {/* Event Banner */}
                     <div className="relative w-full aspect-16/9 bg-slate-900 overflow-hidden">
@@ -406,7 +406,7 @@ export default function FancamPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-fuchsia-950 via-slate-900 to-indigo-950 flex items-center justify-center">
+                        <div className="w-full h-full bg-gradient-to-br from-rose-950 via-slate-900 to-indigo-950 flex items-center justify-center">
                           <Film size={40} className="text-white/20" />
                         </div>
                       )}
@@ -414,7 +414,7 @@ export default function FancamPage() {
 
                       {/* Video Count Badge */}
                       <div className="absolute top-3 right-3 flex items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-fuchsia-600 text-white shadow-md">
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-700 text-white shadow-md">
                           <Sparkles size={11} />
                           <span>{videos.length} Fancam</span>
                         </span>
@@ -431,12 +431,12 @@ export default function FancamPage() {
                           )}
                           {event.venue && (
                             <span className="inline-flex items-center gap-1 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded-full truncate max-w-[200px]">
-                              <MapPin size={11} className="text-fuchsia-400" />
+                              <MapPin size={11} className="text-rose-400" />
                               <span>{event.venue}</span>
                             </span>
                           )}
                         </div>
-                        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-fuchsia-300 transition-colors line-clamp-1">
+                        <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white group-hover:text-rose-300 transition-colors line-clamp-1">
                           {event.eventName}
                         </h2>
                       </div>
@@ -453,7 +453,7 @@ export default function FancamPage() {
                                 key={artist}
                                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
                               >
-                                <Mic size={10} className="text-fuchsia-500" />
+                                <Mic size={10} className="text-rose-500" />
                                 <span>{artist}</span>
                               </span>
                             ))}
@@ -500,7 +500,7 @@ export default function FancamPage() {
                                 </div>
                               ))}
                               {videos.length > 3 && (
-                                <span className="text-[11px] text-fuchsia-600 dark:text-fuchsia-400 font-medium block pt-0.5">
+                                <span className="text-[11px] text-rose-700 dark:text-rose-400 font-medium block pt-0.5">
                                   +{videos.length - 3} lagu lainnya
                                 </span>
                               )}
@@ -510,7 +510,7 @@ export default function FancamPage() {
                       </div>
 
                       {/* Card Footer Action */}
-                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400 group-hover:text-fuchsia-700 dark:group-hover:text-fuchsia-300">
+                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs font-semibold text-rose-700 dark:text-rose-400 group-hover:text-rose-800 dark:group-hover:text-rose-300">
                         <span className="flex items-center gap-1.5">
                           <Play size={13} className="fill-current" />
                           <span>Buka Koleksi Fancam</span>
@@ -576,7 +576,7 @@ export default function FancamPage() {
                               className="w-12 h-12 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shadow-xs shrink-0"
                             />
                           ) : (
-                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
+                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-700 to-indigo-600 text-white flex items-center justify-center font-bold text-base shadow-sm shrink-0">
                               <Mic size={20} />
                             </div>
                           )}
@@ -586,7 +586,7 @@ export default function FancamPage() {
                                 {artistName}
                               </h3>
                               {artistInfo.genre && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-100 dark:bg-fuchsia-950/80 text-fuchsia-600 dark:text-fuchsia-400">
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-400">
                                   {artistInfo.genre}
                                 </span>
                               )}
@@ -620,7 +620,7 @@ export default function FancamPage() {
                               playlist: songs,
                             })
                           }
-                          className="group flex flex-col p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-800/30 hover:border-fuchsia-500 dark:hover:border-fuchsia-500 hover:bg-white dark:hover:bg-slate-900 transition-all cursor-pointer shadow-2xs"
+                          className="group flex flex-col p-3 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-800/30 hover:border-rose-500 dark:hover:border-rose-500 hover:bg-white dark:hover:bg-slate-900 transition-all cursor-pointer shadow-2xs"
                         >
                           {/* Thumbnail */}
                           <div className="relative aspect-video w-full rounded-xl bg-slate-900 overflow-hidden mb-2.5">
@@ -631,12 +631,12 @@ export default function FancamPage() {
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               />
                             ) : (
-                              <div className="w-full h-full bg-gradient-to-br from-fuchsia-950 to-indigo-950 flex items-center justify-center">
+                              <div className="w-full h-full bg-gradient-to-br from-rose-950 to-indigo-950 flex items-center justify-center">
                                 <Music size={24} className="text-white/40" />
                               </div>
                             )}
                             <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition-colors">
-                              <div className="w-8 h-8 rounded-full bg-fuchsia-600 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
+                              <div className="w-8 h-8 rounded-full bg-rose-700 text-white flex items-center justify-center shadow-md group-hover:scale-110 transition-transform">
                                 <Play size={13} className="ml-0.5 fill-current" />
                               </div>
                             </div>
@@ -650,7 +650,7 @@ export default function FancamPage() {
                           </div>
 
                           {/* Song Info */}
-                          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors line-clamp-1">
+                          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-rose-700 dark:group-hover:text-rose-400 transition-colors line-clamp-1">
                             {vid.songTitle}
                           </h4>
                           {vid.notes && (
@@ -694,7 +694,7 @@ export default function FancamPage() {
                         playlist: filteredVideos,
                       })
                     }
-                    className="group flex flex-col rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 overflow-hidden shadow-2xs hover:shadow-md hover:border-fuchsia-500 dark:hover:border-fuchsia-500 transition-all cursor-pointer hover:-translate-y-0.5"
+                    className="group flex flex-col rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-slate-900 overflow-hidden shadow-2xs hover:shadow-md hover:border-rose-500 dark:hover:border-rose-500 transition-all cursor-pointer hover:-translate-y-0.5"
                   >
                     {/* Thumbnail */}
                     <div className="relative aspect-video w-full bg-slate-900 overflow-hidden">
@@ -705,13 +705,13 @@ export default function FancamPage() {
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
-                        <div className="w-full h-full bg-gradient-to-br from-fuchsia-950 via-slate-900 to-indigo-950 flex items-center justify-center">
+                        <div className="w-full h-full bg-gradient-to-br from-rose-950 via-slate-900 to-indigo-950 flex items-center justify-center">
                           <Music size={32} className="text-white/40" />
                         </div>
                       )}
 
                       <div className="absolute inset-0 bg-black/40 flex items-center justify-center group-hover:bg-black/20 transition-colors">
-                        <div className="w-10 h-10 rounded-full bg-fuchsia-600 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <div className="w-10 h-10 rounded-full bg-rose-700 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                           <Play size={16} className="ml-0.5 fill-current" />
                         </div>
                       </div>
@@ -723,10 +723,10 @@ export default function FancamPage() {
 
                     {/* Details */}
                     <div className="p-4 flex flex-col flex-1 space-y-1">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors line-clamp-1">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-rose-700 dark:group-hover:text-rose-400 transition-colors line-clamp-1">
                         {item.songTitle}
                       </h4>
-                      <p className="text-xs text-fuchsia-600 dark:text-fuchsia-400 font-semibold line-clamp-1 flex items-center gap-1">
+                      <p className="text-xs text-rose-700 dark:text-rose-400 font-semibold line-clamp-1 flex items-center gap-1">
                         <Mic size={12} />
                         <span>{item.artist}</span>
                       </p>
@@ -753,7 +753,7 @@ export default function FancamPage() {
             {/* Modal Header */}
             <div className="p-4 sm:px-6 sm:py-3.5 border-b border-slate-800/80 flex items-center justify-between text-white bg-slate-900/60">
               <div className="flex items-center gap-2 min-w-0 pr-2">
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-fuchsia-600 text-white shrink-0">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-rose-700 text-white shrink-0">
                   FANCAM
                 </span>
                 <span className="text-xs sm:text-sm font-semibold truncate text-slate-200">
@@ -766,7 +766,7 @@ export default function FancamPage() {
                   <Link
                     to={`/fancam-concert/${activeModal.event.slug || activeModal.event.id}`}
                     onClick={() => setActiveModal(null)}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-fuchsia-400 hover:text-white hover:bg-slate-800 transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-rose-400 hover:text-white hover:bg-slate-800 transition-colors"
                   >
                     <span>Buka Halaman Konser</span>
                     <ArrowRight size={13} />
@@ -809,7 +809,7 @@ export default function FancamPage() {
             {/* Modal Footer (Info & Navigation) */}
             <div className="p-4 sm:p-5 border-t border-slate-800/80 bg-slate-900/90 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs text-fuchsia-400 font-medium">
+                <div className="flex items-center gap-2 text-xs text-rose-400 font-medium">
                   <span className="flex items-center gap-1">
                     <Mic size={12} />
                     <span>{activeModal.video.artist}</span>

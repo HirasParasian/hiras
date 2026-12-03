@@ -137,7 +137,7 @@ export default function ConcertDetailPage() {
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-24 text-center flex flex-col items-center justify-center gap-3 text-slate-500">
-        <Loader2 size={28} className="animate-spin text-fuchsia-500" />
+        <Loader2 size={28} className="animate-spin text-rose-500" />
         <span className="text-sm font-medium">Memuat dokumentasi konser...</span>
       </div>
     );
@@ -153,11 +153,11 @@ export default function ConcertDetailPage() {
           Konser Tidak Ditemukan
         </h1>
         <p className="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
-          Tautan konser dengan ID <span className="font-mono text-fuchsia-600 dark:text-fuchsia-400">/{id}</span> mungkin telah dipindahkan atau belum ditambahkan.
+          Tautan konser dengan ID <span className="font-mono text-rose-700 dark:text-rose-400">/{id}</span> mungkin telah dipindahkan atau belum ditambahkan.
         </p>
         <Link
           to="/fancam-list"
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-fuchsia-600 text-white text-xs font-semibold"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-700 text-white text-xs font-semibold"
         >
           <ArrowLeft size={14} />
           <span>Kembali ke Daftar Konser</span>
@@ -173,7 +173,7 @@ export default function ConcertDetailPage() {
         <div className="flex items-center gap-2 text-xs">
           <Link
             to="/fancam-list"
-            className="text-slate-500 hover:text-fuchsia-600 transition-colors flex items-center gap-1 font-medium"
+            className="text-slate-500 hover:text-rose-700 transition-colors flex items-center gap-1 font-medium"
           >
             <ArrowLeft size={13} />
             <span>Fancam Konser</span>
@@ -213,7 +213,7 @@ export default function ConcertDetailPage() {
               className="w-full h-full object-cover opacity-75"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-r from-fuchsia-950 via-slate-900 to-indigo-950" />
+            <div className="w-full h-full bg-gradient-to-r from-rose-950 via-slate-900 to-indigo-950" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/65 to-transparent" />
 
@@ -221,7 +221,7 @@ export default function ConcertDetailPage() {
           <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 text-white">
             <div className="space-y-1.5 max-w-2xl">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-fuchsia-600/90 backdrop-blur-xs text-white">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-700/90 backdrop-blur-xs text-white">
                   <Users size={11} />
                   <span>{uniqueArtists.length} Musisi / Artis</span>
                 </span>
@@ -237,7 +237,7 @@ export default function ConcertDetailPage() {
                 )}
                 {concert.venue && (
                   <span className="inline-flex items-center gap-1 text-xs text-slate-300 bg-black/40 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
-                    <MapPin size={12} className="text-fuchsia-400" />
+                    <MapPin size={12} className="text-rose-400" />
                     <span>{concert.venue}</span>
                   </span>
                 )}
@@ -253,7 +253,7 @@ export default function ConcertDetailPage() {
         {/* Personal Notes Banner */}
         {concert.notes && (
           <div className="p-4 sm:p-5 bg-white dark:bg-slate-900 border-t border-slate-200/80 dark:border-slate-800/80 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed italic flex items-start gap-3">
-            <span className="text-fuchsia-500 font-serif text-lg leading-none">&ldquo;</span>
+            <span className="text-rose-500 font-serif text-lg leading-none">&ldquo;</span>
             <div className="flex-1">
               <span className="font-semibold not-italic text-slate-700 dark:text-slate-200 block text-[11px] mb-0.5 uppercase tracking-wider">
                 Kesan & Pengalaman Konser
@@ -295,7 +295,7 @@ export default function ConcertDetailPage() {
                 className={`w-full pl-10 pr-4 py-2.5 text-center text-sm rounded-xl border bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 tracking-widest font-mono focus:outline-none focus:ring-2 ${
                   passcodeError
                     ? 'border-rose-500 focus:ring-rose-500/30'
-                    : 'border-slate-200 dark:border-slate-800 focus:ring-fuchsia-500/30 focus:border-fuchsia-500'
+                    : 'border-slate-200 dark:border-slate-800 focus:ring-rose-500/30 focus:border-rose-500'
                 }`}
               />
             </div>
@@ -308,7 +308,7 @@ export default function ConcertDetailPage() {
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-700 hover:to-indigo-700 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
+              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-700 to-indigo-600 hover:from-rose-800 hover:to-indigo-700 text-white text-xs font-bold transition-all shadow-md cursor-pointer"
             >
               Buka Akses Konser
             </button>
@@ -320,7 +320,7 @@ export default function ConcertDetailPage() {
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-2xs">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
-              <Mic size={18} className="text-fuchsia-600 dark:text-fuchsia-400" />
+              <Mic size={18} className="text-rose-700 dark:text-rose-400" />
               <span>Daftar Musisi / Artis di Konser Ini</span>
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
@@ -335,7 +335,7 @@ export default function ConcertDetailPage() {
               placeholder="Cari musisi..."
               value={searchArtist}
               onChange={(e) => setSearchArtist(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-fuchsia-500"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-rose-500"
             />
           </div>
         </div>
@@ -378,7 +378,7 @@ export default function ConcertDetailPage() {
                 <Link
                   key={artist}
                   to={`/fancam-concert/${id}/${artistSlug}/${randomCode}`}
-                  className="group relative flex flex-col justify-between p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-900 hover:border-fuchsia-500 dark:hover:border-fuchsia-500 hover:shadow-md transition-all space-y-4"
+                  className="group relative flex flex-col justify-between p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800/90 bg-white dark:bg-slate-900 hover:border-rose-500 dark:hover:border-rose-500 hover:shadow-md transition-all space-y-4"
                 >
                   <div className="flex items-start gap-4">
                     {artistData.coverImage ? (
@@ -388,7 +388,7 @@ export default function ConcertDetailPage() {
                         className="w-16 h-16 rounded-2xl object-cover border border-slate-200 dark:border-slate-700 shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-fuchsia-600 to-indigo-600 shrink-0 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform duration-300">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-rose-700 to-indigo-600 shrink-0 flex items-center justify-center text-white shadow-xs group-hover:scale-105 transition-transform duration-300">
                         <Mic size={26} />
                       </div>
                     )}
@@ -396,7 +396,7 @@ export default function ConcertDetailPage() {
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         {artistData.genre && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-100 dark:bg-fuchsia-950/80 text-fuchsia-600 dark:text-fuchsia-400">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-400">
                             {artistData.genre}
                           </span>
                         )}
@@ -405,7 +405,7 @@ export default function ConcertDetailPage() {
                         </span>
                       </div>
 
-                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors truncate">
+                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 group-hover:text-rose-700 dark:group-hover:text-rose-400 transition-colors truncate">
                         {artist}
                       </h3>
 
@@ -429,12 +429,12 @@ export default function ConcertDetailPage() {
                       </div>
                       {artistSongs.slice(0, 2).map((s, idx) => (
                         <div key={idx} className="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-1.5 truncate">
-                          <span className="text-[10px] font-mono text-fuchsia-500">▶</span>
+                          <span className="text-[10px] font-mono text-rose-500">▶</span>
                           <span className="truncate">{s.songTitle}</span>
                         </div>
                       ))}
                       {artistSongs.length > 2 && (
-                        <span className="text-[11px] text-fuchsia-600 dark:text-fuchsia-400 font-medium block pt-0.5">
+                        <span className="text-[11px] text-rose-700 dark:text-rose-400 font-medium block pt-0.5">
                           +{artistSongs.length - 2} lagu lainnya...
                         </span>
                       )}
@@ -442,7 +442,7 @@ export default function ConcertDetailPage() {
                   )}
 
                   {/* Footer Action */}
-                  <div className="pt-2 flex items-center justify-between text-xs font-semibold text-fuchsia-600 dark:text-fuchsia-400 group-hover:text-fuchsia-700 dark:group-hover:text-fuchsia-300">
+                  <div className="pt-2 flex items-center justify-between text-xs font-semibold text-rose-700 dark:text-rose-400 group-hover:text-rose-800 dark:group-hover:text-rose-300">
                     <span>Buka Detail Musisi</span>
                     <ChevronRight size={15} className="group-hover:translate-x-1 transition-transform" />
                   </div>

@@ -226,11 +226,105 @@ export default function ProjectsPage() {
           </div>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filtered.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        (() => {
+          const featuredLead = filter === 'semua' ? filtered.find((p) => p.featured) : null;
+          const remaining = featuredLead
+            ? filtered.filter((p) => p.id !== featuredLead.id)
+            : filtered;
+
+          return (
+            <div className="space-y-6">
+              {featuredLead && (
+                <div className="grid grid-cols-1 md:grid-cols-12 rounded-xl border border-orange-700 dark:border-orange-400 bg-white dark:bg-zinc-900 overflow-hidden">
+                  <div className="md:col-span-6 relative aspect-video md:aspect-auto bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                    {featuredLead.image ? (
+                      <img
+                        src={featuredLead.image}
+                        alt={featuredLead.title}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full min-h-[200px] flex items-center justify-center">
+                        <Code2 size={40} className="text-zinc-400 dark:text-zinc-600" aria-hidden="true" />
+                      </div>
+                    )}
+                    <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-xs font-semibold bg-orange-700 text-white">
+                      Proyek Unggulan
+                    </span>
+                  </div>
+
+                  <div className="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${STATUS_COLORS[featuredLead.status] || 'bg-zinc-100 text-zinc-800'}`}>
+                          {STATUS_LABELS[featuredLead.status] || featuredLead.status}
+                        </span>
+                        {featuredLead.year && (
+                          <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                            {featuredLead.year}
+                          </span>
+                        )}
+                      </div>
+
+                      <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
+                        {featuredLead.title}
+                      </h2>
+
+                      {featuredLead.description && (
+                        <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                          {featuredLead.description}
+                        </p>
+                      )}
+
+                      {featuredLead.tech && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {featuredLead.tech.split(',').map((t) => t.trim()).filter(Boolean).map((tech) => (
+                            <TechTag key={tech} label={tech} />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {(featuredLead.liveUrl || featuredLead.githubUrl) && (
+                      <div className="flex items-center gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                        {featuredLead.liveUrl && (
+                          <a
+                            href={featuredLead.liveUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center gap-1.5 px-3.5 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-xs font-medium bg-orange-700 hover:bg-orange-800 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+                          >
+                            <Globe size={13} aria-hidden="true" />
+                            Live Demo
+                          </a>
+                        )}
+                        {featuredLead.githubUrl && (
+                          <a
+                            href={featuredLead.githubUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center gap-1.5 px-3.5 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+                          >
+                            <Github size={13} aria-hidden="true" />
+                            GitHub
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {remaining.length > 0 && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {remaining.map((project) => (
+                    <ProjectCard key={project.id} project={project} />
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()
       )}
     </div>
   );

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
 
 const GREETINGS = [
   'Halo! Selamat datang.',
@@ -8,6 +9,7 @@ const GREETINGS = [
 ];
 
 export default function KoalaMascot() {
+  const { isDark } = useTheme();
   const [greetingIdx, setGreetingIdx] = useState(0);
   const [isWaving, setIsWaving] = useState(false);
 
@@ -24,7 +26,7 @@ export default function KoalaMascot() {
         aria-live="polite"
         className="mb-2 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 shadow-[0_2px_8px_rgba(24,24,27,0.05)] transition-opacity duration-200"
       >
-        {GREETINGS[greetingIdx]}
+        {isDark && greetingIdx === 0 ? 'Mode malam aktif. Nyaman buat baca.' : GREETINGS[greetingIdx]}
       </div>
 
       {/* Interactive Koala Button */}
@@ -79,6 +81,15 @@ export default function KoalaMascot() {
             <circle cx="87" cy="61" r="4.2" className="fill-zinc-900 dark:fill-zinc-950" />
             <circle cx="85.6" cy="59.6" r="1.4" className="fill-white" />
           </g>
+
+          {/* Reading glasses in Dark Mode */}
+          {isDark && (
+            <g className="text-orange-400">
+              <circle cx="53" cy="61" r="9.5" stroke="currentColor" strokeWidth="1.8" fill="none" />
+              <circle cx="87" cy="61" r="9.5" stroke="currentColor" strokeWidth="1.8" fill="none" />
+              <line x1="62.5" y1="61" x2="77.5" y2="61" stroke="currentColor" strokeWidth="1.8" />
+            </g>
+          )}
 
           {/* Koala Nose */}
           <ellipse cx="70" cy="68" rx="7.5" ry="10" className="fill-zinc-800 dark:fill-zinc-900" />
