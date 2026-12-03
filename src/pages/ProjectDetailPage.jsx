@@ -15,6 +15,11 @@ const STATUS_COLORS = {
   ongoing: 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-300',
 };
 
+const CATEGORY_LABELS = {
+  mandiri: 'Proyek Mandiri',
+  kerja: 'Kerjaan Utama',
+};
+
 function hasRichContent(html) {
   if (!html) return false;
   const text = html.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim();
@@ -161,6 +166,9 @@ export default function ProjectDetailPage() {
             >
               {STATUS_LABELS[project.status] || project.status || 'Selesai'}
             </span>
+            <span className="px-2.5 py-0.5 rounded font-medium bg-orange-50 text-orange-800 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/70 dark:border-orange-900">
+              {CATEGORY_LABELS[project.category === 'kerja' ? 'kerja' : 'mandiri']}
+            </span>
             {project.year && (
               <span className="font-mono text-zinc-600 dark:text-zinc-400">
                 {project.year}
@@ -251,7 +259,13 @@ export default function ProjectDetailPage() {
           </section>
         ) : (
           <section className="pt-6 border-t border-zinc-200 dark:border-zinc-800">
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
+              <div className="p-4 space-y-1">
+                <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Kategori</p>
+                <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                  {CATEGORY_LABELS[project.category === 'kerja' ? 'kerja' : 'mandiri']}
+                </p>
+              </div>
               <div className="p-4 space-y-1">
                 <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Status</p>
                 <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">

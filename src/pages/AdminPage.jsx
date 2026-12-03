@@ -149,6 +149,7 @@ export default function AdminPage() {
     image: '',
     liveUrl: '',
     githubUrl: '',
+    category: 'mandiri',
     status: 'selesai',
     year: String(new Date().getFullYear()),
     featured: false,
@@ -247,6 +248,7 @@ export default function AdminPage() {
     image: '',
     liveUrl: '',
     githubUrl: '',
+    category: 'mandiri',
     status: 'selesai',
     year: String(new Date().getFullYear()),
     featured: false,
@@ -270,6 +272,7 @@ export default function AdminPage() {
       image: project.image || '',
       liveUrl: project.liveUrl || '',
       githubUrl: project.githubUrl || '',
+      category: project.category || 'mandiri',
       status: project.status || 'selesai',
       year: project.year || String(new Date().getFullYear()),
       featured: Boolean(project.featured),
@@ -1839,7 +1842,21 @@ export default function AdminPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Kategori Proyek
+                    </label>
+                    <select
+                      value={projectForm.category}
+                      onChange={(e) => setProjectForm({ ...projectForm, category: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden"
+                    >
+                      <option value="mandiri">Proyek Mandiri</option>
+                      <option value="kerja">Kerjaan Utama</option>
+                    </select>
+                  </div>
+
                   <div className="space-y-1">
                     <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                       Status Proyek

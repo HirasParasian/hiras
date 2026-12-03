@@ -19,6 +19,15 @@ const STATUS_COLORS = {
   ongoing: 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-300',
 };
 
+const CATEGORY_LABELS = {
+  mandiri: 'Proyek Mandiri',
+  kerja: 'Kerjaan Utama',
+};
+
+function getProjectCategory(project) {
+  return project.category === 'kerja' ? 'kerja' : 'mandiri';
+}
+
 function TechTag({ label }) {
   return (
     <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
@@ -88,19 +97,22 @@ function ProjectCard({ project }) {
 
         {/* Title & Description */}
         <div className="flex-1 space-y-1.5">
-          <div className="flex items-start justify-between gap-2">
-            <Link
-              to={detailPath}
-              className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 hover:text-orange-700 dark:hover:text-orange-400 transition-colors leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
-            >
-              {project.title}
-            </Link>
+          <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+            <span className="text-orange-700 dark:text-orange-400 font-sans font-medium">
+              {CATEGORY_LABELS[getProjectCategory(project)]}
+            </span>
             {project.year && (
-              <span className="text-xs text-zinc-600 dark:text-zinc-400 shrink-0 font-mono">
+              <span className="text-zinc-600 dark:text-zinc-400 shrink-0">
                 {project.year}
               </span>
             )}
           </div>
+          <Link
+            to={detailPath}
+            className="block font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 hover:text-orange-700 dark:hover:text-orange-400 transition-colors leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
+          >
+            {project.title}
+          </Link>
           {project.description && (
             <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
               {project.description}
@@ -157,6 +169,7 @@ export default function ProjectsPage() {
 
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [categoryFilter, setCategoryFilter] = useState('semua');
   const [filter, setFilter] = useState('semua');
 
   useEffect(() => {
@@ -174,14 +187,22 @@ export default function ProjectsPage() {
     load();
   }, []);
 
-  const filtered = filter === 'semua'
-    ? projects
-    : projects.filter((p) => p.status === filter);
+  const filtered = projects.filter((p) => {
+    const matchCategory = categoryFilter === 'semua' || getProjectCategory(p) === categoryFilter;
+    const matchStatus = filter === 'semua' || p.status === filter;
+    return matchCategory && matchStatus;
+  });
+
+  const categoryTabs = [
+    { key: 'semua', label: 'Semua Proyek', count: projects.length },
+    { key: 'mandiri', label: 'Proyek Mandiri', count: projects.filter((p) => getProjectCategory(p) === 'mandiri').length },
+    { key: 'kerja', label: 'Kerjaan Utama', count: projects.filter((p) => getProjectCategory(p) === 'kerja').length },
+  ];
 
   const filters = [
-    { key: 'semua', label: 'Semua', count: projects.length },
-    { key: 'selesai', label: 'Selesai', count: projects.filter((p) => p.status === 'selesai').length },
-    { key: 'ongoing', label: 'Ongoing', count: projects.filter((p) => p.status === 'ongoing').length },
+    { key: 'semua', label: 'Semua Status' },
+    { key: 'selesai', label: 'Selesai' },
+    { key: 'ongoing', label: 'Ongoing' },
   ];
 
   return (
@@ -192,34 +213,51 @@ export default function ProjectsPage() {
           Proyek &amp; Karya
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          Kumpulan proyek yang pernah saya bangun, dari eksplorasi teknis hingga produk yang digunakan nyata.
-          Tiap proyek adalah cerita tentang belajar dan bereksperimen.
+          Kumpulan proyek mandiri maupun karya dari pekerjaan utama, dari eksplorasi teknis hingga sistem yang digunakan nyata.
         </p>
       </div>
 
-      {/* Filter Tabs */}
-      <div className="flex items-center gap-2 mb-8 flex-wrap">
-        {filters.map((f) => (
-          <button
-            key={f.key}
-            type="button"
-            onClick={() => setFilter(f.key)}
-            className={`flex items-center gap-1.5 px-4 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${filter === f.key
-                ? 'bg-orange-700 text-white border-orange-700'
-                : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-orange-700 hover:text-orange-700 dark:hover:text-orange-400'
-              }`}
-          >
-            <span>{f.label}</span>
-            <span
-              className={`text-xs font-mono px-1.5 py-0.5 rounded ${filter === f.key
-                  ? 'bg-white/20 text-white'
-                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+      {/* Category & Status Filters */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8">
+        <div className="flex items-center gap-2 flex-wrap">
+          {categoryTabs.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => setCategoryFilter(tab.key)}
+              className={`flex items-center gap-1.5 px-4 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${categoryFilter === tab.key
+                  ? 'bg-orange-700 text-white border-orange-700'
+                  : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-orange-700 hover:text-orange-700 dark:hover:text-orange-400'
                 }`}
             >
-              {f.count}
-            </span>
-          </button>
-        ))}
+              <span>{tab.label}</span>
+              <span
+                className={`text-xs font-mono px-1.5 py-0.5 rounded ${categoryFilter === tab.key
+                    ? 'bg-white/20 text-white'
+                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
+                  }`}
+              >
+                {tab.count}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1.5 flex-wrap">
+          {filters.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              onClick={() => setFilter(f.key)}
+              className={`px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${filter === f.key
+                  ? 'bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 border-zinc-900 dark:border-zinc-100'
+                  : 'bg-transparent text-zinc-600 dark:text-zinc-400 border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 dark:hover:border-zinc-600'
+                }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Content */}
@@ -276,9 +314,14 @@ export default function ProjectsPage() {
                   <div className="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${STATUS_COLORS[featuredLead.status] || 'bg-zinc-100 text-zinc-800'}`}>
-                          {STATUS_LABELS[featuredLead.status] || featuredLead.status}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <span className={`px-2 py-0.5 rounded text-[11px] font-semibold ${STATUS_COLORS[featuredLead.status] || 'bg-zinc-100 text-zinc-800'}`}>
+                            {STATUS_LABELS[featuredLead.status] || featuredLead.status}
+                          </span>
+                          <span className="text-xs font-medium text-orange-700 dark:text-orange-400">
+                            {CATEGORY_LABELS[getProjectCategory(featuredLead)]}
+                          </span>
+                        </div>
                         {featuredLead.year && (
                           <span className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
                             {featuredLead.year}
