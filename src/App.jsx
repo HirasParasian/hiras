@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AnalyticsTracker from './components/AnalyticsTracker';
 import MarginKoalaTrees from './components/MarginKoalaTrees';
+import OfflineBanner from './components/OfflineBanner';
 import { Loader2 } from 'lucide-react';
 
 // Lazy-loaded Pages for optimal performance
@@ -41,6 +42,7 @@ export default function App() {
           <Router>
           <AnalyticsTracker />
           <div className="flex flex-col min-h-screen bg-[#f9f8f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
+            <OfflineBanner />
             <Navbar />
             <main className="flex-1 pb-20 md:pb-0">
               <Suspense fallback={<PageLoader />}>

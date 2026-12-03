@@ -159,6 +159,35 @@ export default function BooksPage() {
         </div>
       </div>
 
+      {/* Physical vs Online Ratio Bar */}
+      {!loading && books.length > 0 && (() => {
+        const physicalCount = books.filter((b) => b.format === 'fisik').length;
+        const onlineCount = books.length - physicalCount;
+        const physicalPct = Math.round((physicalCount / books.length) * 100);
+        return (
+          <div className="p-3.5 rounded-xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 font-medium">
+                <span className="w-2 h-2 rounded-full bg-orange-700 dark:bg-orange-400" aria-hidden="true" />
+                Buku Fisik: <span className="font-mono tabular-nums font-semibold">{physicalCount}</span>
+                <span className="text-zinc-500 dark:text-zinc-400 font-mono">({physicalPct}%)</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-zinc-700 dark:text-zinc-300 font-medium">
+                <span className="w-2 h-2 rounded-full bg-zinc-400 dark:bg-zinc-600" aria-hidden="true" />
+                Buku Online: <span className="font-mono tabular-nums font-semibold">{onlineCount}</span>
+                <span className="text-zinc-500 dark:text-zinc-400 font-mono">({100 - physicalPct}%)</span>
+              </span>
+            </div>
+            <div className="w-full h-1.5 rounded-full bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
+              <div
+                className="h-full bg-orange-700 dark:bg-orange-400 rounded-full transition-all duration-300"
+                style={{ width: `${physicalPct}%` }}
+              />
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Book Grid */}
       {loading ? (
         <div className="py-20 text-center text-sm text-zinc-600 dark:text-zinc-400">

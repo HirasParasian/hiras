@@ -13,6 +13,8 @@ import {
   MessageSquare,
   Send,
   Trash2,
+  Clock,
+  Palette,
 } from 'lucide-react';
 import {
   Github,
@@ -142,12 +144,14 @@ export default function BioLinksPage() {
           </p>
         </div>
 
-        {/* Location & Email Controls */}
+        {/* Location, Local Time & Email Controls */}
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
           <div className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300">
             <MapPin size={13} className="text-orange-700 dark:text-orange-400" aria-hidden="true" />
             <span>{profile.location}</span>
           </div>
+
+          <LocalClockPill />
 
           <button
             type="button"
@@ -335,9 +339,129 @@ export default function BioLinksPage() {
         </div>
       )}
 
+      {/* Colophon & Design Spec Section */}
+      <ColophonSection />
+
       {/* Guestbook / Sticky Notes Section */}
       <GuestbookSection />
     </div>
+  );
+}
+
+function LocalClockPill() {
+  const [timeStr, setTimeStr] = useState(() =>
+    new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).format(new Date())
+  );
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeStr(
+        new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date())
+      );
+    }, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div
+      className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 font-mono tabular-nums"
+      title="Waktu lokal Jakarta (WIB)"
+    >
+      <Clock size={13} className="text-orange-700 dark:text-orange-400" aria-hidden="true" />
+      <span>{timeStr} WIB</span>
+    </div>
+  );
+}
+
+const PALETTE_SWATCHES = [
+  { name: 'Ivory Paper', hex: '#f9f8f6' },
+  { name: 'Ink Zinc', hex: '#18181b' },
+  { name: 'Terracotta', hex: '#c2410c' },
+  { name: 'Amber Accent', hex: '#fb923c' },
+];
+
+function ColophonSection() {
+  const { showToast } = useToast();
+
+  const handleCopyHex = (hex) => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(hex);
+    showToast(`Kode warna ${hex} disalin.`);
+  };
+
+  return (
+    <section className="space-y-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-800 dark:text-zinc-200">
+          <Palette size={16} className="text-orange-700 dark:text-orange-400" aria-hidden="true" />
+          Colophon
+        </h2>
+        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+          The Engineer&apos;s Notebook
+        </span>
+      </div>
+
+      <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 space-y-4">
+        <div className="space-y-1.5">
+          <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            Dibangun dengan React 19, Vite, Tailwind CSS, dan Firebase. Dirancang tenang seperti buku catatan pribadi.
+          </p>
+        </div>
+
+        {/* Font Specimen */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div className="p-3 rounded-lg bg-[#f9f8f6] dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
+            <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">Plus Jakarta Sans</span>
+            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              Aa Bb Cc 0123
+            </p>
+          </div>
+          <div className="p-3 rounded-lg bg-[#f9f8f6] dark:bg-zinc-950/60 border border-zinc-200 dark:border-zinc-800 space-y-1">
+            <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">JetBrains Mono</span>
+            <p className="text-sm font-mono font-semibold text-zinc-900 dark:text-zinc-100">
+              Aa Bb Cc 0123
+            </p>
+          </div>
+        </div>
+
+        {/* Interactive Palette Swatches */}
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+            Palet Warna (klik untuk salin hex)
+          </p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {PALETTE_SWATCHES.map((swatch) => (
+              <button
+                key={swatch.hex}
+                type="button"
+                onClick={() => handleCopyHex(swatch.hex)}
+                className="flex items-center gap-2 p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#f9f8f6] dark:bg-zinc-950/60 hover:border-orange-700 dark:hover:border-orange-400 transition-colors cursor-pointer text-left"
+                title={`Salin ${swatch.hex}`}
+              >
+                <span
+                  className="w-4 h-4 rounded-sm border border-zinc-300 dark:border-zinc-700 shrink-0"
+                  style={{ backgroundColor: swatch.hex }}
+                  aria-hidden="true"
+                />
+                <span className="text-[11px] font-mono text-zinc-700 dark:text-zinc-300 truncate">
+                  {swatch.hex}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 

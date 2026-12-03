@@ -137,6 +137,12 @@ export default function ArticleDetailPage() {
     ? article.tags
     : (article.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
 
+  const plainText = (article.content || '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .trim();
+  const wordCount = plainText ? plainText.split(/\s+/).length : 0;
+
   return (
     <>
       {/* Subtle 2px Terracotta Reading Progress Bar */}
@@ -179,6 +185,12 @@ export default function ArticleDetailPage() {
               <Clock size={13} aria-hidden="true" />
               <span>{article.readTime || '3 menit'}</span>
             </span>
+            {wordCount > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="tabular-nums">{wordCount} kata</span>
+              </>
+            )}
             <span aria-hidden="true">/</span>
             <span className="font-mono text-orange-700 dark:text-orange-400">ID: {article.shortId || article.id}</span>
             {article.status === 'draf' && (
