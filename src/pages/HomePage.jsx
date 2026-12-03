@@ -6,6 +6,8 @@ import {
   Bookmark,
   MapPin,
   Globe,
+  Briefcase,
+  Code2,
 } from 'lucide-react';
 import { defaultProfile, defaultBooks, defaultArticles } from '../data/defaultData';
 import { fetchBooks, fetchArticles, fetchSiteStats, fetchBioProfile } from '../services/firebase';
@@ -127,16 +129,41 @@ export default function HomePage() {
           </Link>
         </div>
 
-        {/* Typographic Stats Strip */}
-        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
-          {dynamicStats.map((stat, idx) => (
-            <div key={idx} className="space-y-0.5">
-              <dd className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono tabular-nums">
-                {stat.value}
-              </dd>
-              <dt className="text-xs text-zinc-600 dark:text-zinc-400">{stat.label}</dt>
-            </div>
-          ))}
+        {/* Interactive Notebook Index / Ledger */}
+        <dl className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 grid grid-cols-2 sm:grid-cols-4 overflow-hidden">
+          {dynamicStats.map((stat, idx) => {
+            const meta = [
+              { to: '/list-book', icon: BookOpen, border: 'border-r border-b sm:border-b-0' },
+              { to: '/artikel', icon: PenTool, border: 'border-b sm:border-b-0 sm:border-r' },
+              { to: '/me', icon: Briefcase, border: 'border-r' },
+              { to: '/proyek', icon: Code2, border: '' },
+            ][idx] || { to: '/me', icon: BookOpen, border: '' };
+            const Icon = meta.icon;
+
+            return (
+              <div
+                key={stat.label || idx}
+                className={`border-zinc-200 dark:border-zinc-800 ${meta.border}`}
+              >
+                <Link
+                  to={meta.to}
+                  className="group flex flex-col justify-between gap-2 p-4 sm:px-5 sm:py-4 h-full min-h-[44px] hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <dd className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono tabular-nums group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors">
+                      {stat.value}
+                    </dd>
+                    <span className="p-1.5 rounded-md bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-400">
+                      <Icon size={15} aria-hidden="true" />
+                    </span>
+                  </div>
+                  <dt className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
+                    {stat.label}
+                  </dt>
+                </Link>
+              </div>
+            );
+          })}
         </dl>
       </section>
 
