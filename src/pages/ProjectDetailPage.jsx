@@ -5,6 +5,7 @@ import { Github } from '../components/Icons';
 import { fetchProjectById, fetchProjects } from '../services/firebase';
 import { usePageSEO } from '../hooks/usePageSEO';
 import InteractionBar from '../components/InteractionBar';
+import ProseContent from '../components/ProseContent';
 
 const STATUS_LABELS = {
   selesai: 'Selesai',
@@ -265,10 +266,7 @@ export default function ProjectDetailPage() {
             <h2 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
               Catatan Teknis &amp; Implementasi
             </h2>
-            <div
-              className="ProseMirror max-w-[72ch] text-zinc-800 dark:text-zinc-200 text-base leading-relaxed"
-              dangerouslySetInnerHTML={{ __html: project.content }}
-            />
+            <ProseContent html={project.content} />
           </section>
         ) : (
           <section className="pt-6 border-t border-zinc-200 dark:border-zinc-800">

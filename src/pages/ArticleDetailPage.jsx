@@ -6,6 +6,7 @@ import { defaultArticles, defaultProfile } from '../data/defaultData';
 import { useAuth } from '../context/AuthContext';
 import { usePageSEO } from '../hooks/usePageSEO';
 import InteractionBar from '../components/InteractionBar';
+import ProseContent from '../components/ProseContent';
 
 export default function ArticleDetailPage() {
   const { id } = useParams();
@@ -221,9 +222,9 @@ export default function ArticleDetailPage() {
         )}
 
         {/* Render Tiptap HTML Content (65-75ch optimal reading measure) */}
-        <div
-          className="ProseMirror max-w-[72ch] text-zinc-800 dark:text-zinc-200 text-base leading-relaxed pt-6 border-t border-zinc-200 dark:border-zinc-800"
-          dangerouslySetInnerHTML={{ __html: article.content || '<p>Konten belum tersedia.</p>' }}
+        <ProseContent
+          html={article.content || '<p>Konten belum tersedia.</p>'}
+          className="pt-6 border-t border-zinc-200 dark:border-zinc-800"
         />
 
         {/* Google-auth Like & Save Bar */}
