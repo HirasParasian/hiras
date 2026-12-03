@@ -19,13 +19,13 @@ export default function Navbar() {
     <>
       {/* 1. DESKTOP / TABLET: FLOATING PILL NAVBAR */}
       <header className="hidden md:block sticky top-4 z-40 w-full px-4 sm:px-6 pointer-events-none">
-        <div className="max-w-5xl mx-auto pointer-events-auto flex items-center justify-between gap-4 px-4 py-2 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-slate-200 dark:border-slate-800 shadow-sm transition-colors">
+        <div className="max-w-5xl mx-auto pointer-events-auto flex items-center justify-between gap-4 px-4 py-2 rounded-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 shadow-[0_2px_8px_rgba(24,24,27,0.06)] transition-colors">
           {/* Brand Logo & Name */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-bold tracking-tight hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-full pl-1 pr-2 py-1"
+            className="flex items-center gap-2.5 font-bold tracking-tight hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded-full pl-1 pr-2 py-1"
           >
-            <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center overflow-hidden p-1">
+            <div className="w-7 h-7 rounded-full bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center overflow-hidden p-1">
               <img
                 src="/icon-h-transparent.png"
                 alt="Hiras Logo"
@@ -33,10 +33,10 @@ export default function Navbar() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm font-bold leading-none text-slate-900 dark:text-slate-100">
+              <span className="text-sm font-bold leading-none text-zinc-900 dark:text-zinc-100">
                 Hiras Parasian
               </span>
-              <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-none mt-1">
+              <span className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 leading-none mt-1">
                 software engineer
               </span>
             </div>
@@ -52,10 +52,10 @@ export default function Navbar() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                    `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
                       isActive
-                        ? 'bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 font-semibold'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/70'
+                        ? 'bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 font-semibold'
+                        : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
                     }`
                   }
                 >
@@ -84,12 +84,12 @@ export default function Navbar() {
       </header>
 
       {/* 2. MOBILE TOP HEADER */}
-      <div className="md:hidden sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between transition-colors">
+      <div className="md:hidden sticky top-0 z-40 w-full bg-white/95 dark:bg-zinc-950/95 backdrop-blur-sm border-b border-zinc-200 dark:border-zinc-800 px-4 py-2.5 flex items-center justify-between transition-colors">
         <Link
           to="/"
-          className="flex items-center gap-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
+          className="flex items-center gap-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded-lg"
         >
-          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden p-1">
+          <div className="w-8 h-8 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center overflow-hidden p-1">
             <img
               src="/icon-h-transparent.png"
               alt="Hiras Logo"
@@ -97,10 +97,10 @@ export default function Navbar() {
             />
           </div>
           <div className="flex flex-col">
-            <span className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
+            <span className="text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-tight">
               Hiras Parasian
             </span>
-            <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-tight">
+            <span className="text-[11px] font-mono text-zinc-600 dark:text-zinc-400 leading-tight">
               software engineer
             </span>
           </div>
@@ -124,7 +124,7 @@ export default function Navbar() {
       {/* 3. MOBILE FLOATING PILL BOTTOM TAB BAR */}
       <nav
         aria-label="Navigasi mobile"
-        className="md:hidden fixed bottom-3 inset-x-3 max-w-md mx-auto z-50 rounded-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border border-slate-200 dark:border-slate-800 shadow-md px-2 py-1 flex items-center justify-around"
+        className="md:hidden fixed bottom-3 inset-x-3 max-w-md mx-auto z-50 rounded-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-zinc-200 dark:border-zinc-800 shadow-[0_2px_8px_rgba(24,24,27,0.06)] px-2 py-1 flex items-center justify-around"
       >
         {navLinks.map((item) => {
           const Icon = item.icon;
@@ -134,10 +134,10 @@ export default function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `flex flex-col items-center justify-center flex-1 min-h-[48px] py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                `flex flex-col items-center justify-center flex-1 min-h-[48px] py-1 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
                   isActive
-                    ? 'text-blue-700 dark:text-blue-400 font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    ? 'text-orange-700 dark:text-orange-400 font-semibold'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100'
                 }`
               }
             >

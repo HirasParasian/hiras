@@ -9,10 +9,10 @@ export default function ThemeToggle({ className = '' }) {
     <button
       type="button"
       onClick={toggleTheme}
-      className={`min-w-[44px] min-h-[44px] md:min-w-[38px] md:min-h-[38px] flex items-center justify-center rounded-lg transition-colors border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+      className={`min-w-[44px] min-h-[44px] md:min-w-[38px] md:min-h-[38px] flex items-center justify-center rounded-lg transition-colors border cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 dark:focus-visible:ring-orange-400 ${
         isDark
-          ? 'bg-slate-900 border-slate-700 text-amber-400 hover:bg-slate-800'
-          : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-100'
+          ? 'bg-zinc-900 border-zinc-700 text-amber-400 hover:bg-zinc-800'
+          : 'bg-white border-zinc-300 text-zinc-700 hover:bg-zinc-100'
       } ${className}`}
       aria-label={isDark ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
       title={isDark ? 'Mode Terang' : 'Mode Gelap'}

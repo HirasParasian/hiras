@@ -1,17 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { PenTool, Search, Clock, ArrowRight } from 'lucide-react';
+import { Search, Clock } from 'lucide-react';
 import { fetchArticles } from '../services/firebase';
-import { defaultArticles } from '../data/defaultData';
 import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function ArticlesPage() {
-  usePageSEO({
-    title: 'Artikel & Tulisan',
-    description: 'Kumpulan artikel dan tulisan apa saja.',
-    url: 'https://www.hiras.my.id/artikel',
-  });
-
   usePageSEO({
     title: 'Artikel & Tulisan',
     description: 'Kumpulan artikel dan tulisan seputar rekayasa perangkat lunak, arsitektur web modern, dan refleksi teknologi oleh Hiras Parasian.',
@@ -64,19 +57,14 @@ export default function ArticlesPage() {
   });
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-8">
       {/* Page Header */}
-      <div className="space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
-          <PenTool size={14} />
-          <span>Publikasi & Catatan</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+      <div className="space-y-2">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
           Artikel
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
           Tentang hal-hal yang menarik perhatian, pertanyaan yang belum terjawab, dan pemikiran yang layak untuk kembali direnungkan.
-
           Barangkali tidak semua pemikiran membutuhkan jawaban. Beberapa cukup dituliskan, sebagian perlu dipertanyakan, dan beberapa hanya membutuhkan tempat untuk sekadar ada.
         </p>
       </div>
@@ -84,13 +72,13 @@ export default function ArticlesPage() {
       {/* Search and Tag Filter Bar */}
       <div className="space-y-3">
         <div className="relative">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
           <input
             type="text"
             placeholder="Cari artikel berdasarkan judul atau topik pembahasan..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-xs"
+            className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-orange-700"
           />
         </div>
 
@@ -101,9 +89,9 @@ export default function ArticlesPage() {
                 key={tag}
                 type="button"
                 onClick={() => setSelectedTag(tag)}
-                className={`px-3 py-1.5 rounded-xl font-medium whitespace-nowrap transition-colors cursor-pointer ${selectedTag === tag
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                className={`px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${selectedTag === tag
+                  ? 'bg-orange-700 text-white'
+                  : 'bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                   }`}
               >
                 {tag}
@@ -115,17 +103,17 @@ export default function ArticlesPage() {
 
       {/* Article List */}
       {loading ? (
-        <div className="py-20 text-center text-sm text-slate-500">
+        <div className="py-20 text-center text-sm text-zinc-600 dark:text-zinc-400">
           Memuat artikel publik...
         </div>
       ) : filteredArticles.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 p-8">
-          <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
-            Belum ada artikel yang cocok dengan pencarian Anda.
+        <div className="py-16 text-center rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8">
+          <p className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
+            Belum ada artikel yang cocok dengan pencarian kamu.
           </p>
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-4">
           {filteredArticles.map((art) => {
             const articleUrl = `/artikel/${art.shortId || art.id}`;
             const tagsArray = Array.isArray(art.tags)
@@ -135,45 +123,45 @@ export default function ArticlesPage() {
             return (
               <article
                 key={art.id}
-                className="group p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 hover:border-blue-500 dark:hover:border-blue-500 transition-all hover:-translate-y-0.5 shadow-xs"
+                className="group p-5 sm:p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-orange-700 dark:hover:border-orange-400 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row gap-5 items-start">
                   {art.coverImage && (
                     <Link
                       to={articleUrl}
-                      className="w-full sm:w-48 aspect-video sm:aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0"
+                      className="w-full sm:w-48 aspect-video sm:aspect-[4/3] rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0"
                     >
                       <img
                         src={art.coverImage}
                         alt={art.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover"
                         loading="lazy"
                       />
                     </Link>
                   )}
 
                   <div className="space-y-2 flex-1">
-                    <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono">
+                    <div className="flex items-center gap-2 text-xs text-zinc-600 dark:text-zinc-400 font-mono">
                       <span className="flex items-center gap-1">
-                        <Clock size={12} />
+                        <Clock size={12} aria-hidden="true" />
                         <span>{art.readTime || '3 menit'}</span>
                       </span>
-                      <span>•</span>
-                      <span className="text-blue-600 dark:text-blue-400 font-sans font-medium">
+                      <span aria-hidden="true">/</span>
+                      <span className="text-orange-700 dark:text-orange-400 font-sans font-medium">
                         {tagsArray[0] || 'Teknologi'}
                       </span>
                     </div>
 
-                    <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-100 leading-snug">
+                    <h2 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
                       <Link
                         to={articleUrl}
-                        className="hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                        className="hover:text-orange-700 dark:hover:text-orange-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
                       >
                         {art.title}
                       </Link>
                     </h2>
 
-                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-2">
                       {art.summary}
                     </p>
 
@@ -182,7 +170,7 @@ export default function ArticlesPage() {
                         {tagsArray.map((tag) => (
                           <span
                             key={tag}
-                            className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                            className="text-xs px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400"
                           >
                             #{tag}
                           </span>
@@ -191,10 +179,9 @@ export default function ArticlesPage() {
 
                       <Link
                         to={articleUrl}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+                        className="text-xs font-semibold text-orange-700 dark:text-orange-400 hover:underline py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
                       >
-                        <span>Baca</span>
-                        <ArrowRight size={13} />
+                        Baca Selengkapnya
                       </Link>
                     </div>
                   </div>

@@ -11,12 +11,12 @@ const STATUS_LABELS = {
 
 const STATUS_COLORS = {
   selesai: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-300',
-  ongoing: 'bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-300',
+  ongoing: 'bg-orange-100 text-orange-900 dark:bg-orange-950 dark:text-orange-300',
 };
 
 function TechTag({ label }) {
   return (
-    <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+    <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
       {label}
     </span>
   );
@@ -29,14 +29,14 @@ function ProjectCard({ project }) {
 
   return (
     <div
-      className={`group flex flex-col rounded-xl border bg-white dark:bg-slate-900 overflow-hidden transition-colors ${
+      className={`group flex flex-col rounded-xl border bg-white dark:bg-zinc-900 overflow-hidden transition-colors ${
         project.featured
-          ? 'border-blue-500 dark:border-blue-600'
-          : 'border-slate-200 dark:border-slate-800'
+          ? 'border-orange-700 dark:border-orange-400'
+          : 'border-zinc-200 dark:border-zinc-800'
       }`}
     >
       {/* Cover Image (16:9) */}
-      <div className="relative w-full aspect-video bg-slate-100 dark:bg-slate-800 overflow-hidden">
+      <div className="relative w-full aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
         {project.image ? (
           <img
             src={project.image}
@@ -45,20 +45,20 @@ function ProjectCard({ project }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
-            <Code2 size={36} className="text-slate-400 dark:text-slate-600" aria-hidden="true" />
+            <Code2 size={36} className="text-zinc-400 dark:text-zinc-600" aria-hidden="true" />
           </div>
         )}
 
         {/* Featured Badge */}
         {project.featured && (
-          <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-semibold bg-blue-600 text-white">
+          <span className="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-700 text-white">
             Unggulan
           </span>
         )}
 
         {/* Status Badge */}
         <span
-          className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-semibold ${STATUS_COLORS[project.status] || 'bg-slate-100 text-slate-800'}`}
+          className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-semibold ${STATUS_COLORS[project.status] || 'bg-zinc-100 text-zinc-800'}`}
         >
           {STATUS_LABELS[project.status] || project.status}
         </span>
@@ -73,7 +73,7 @@ function ProjectCard({ project }) {
               <TechTag key={tech} label={tech} />
             ))}
             {techList.length > 4 && (
-              <span className="px-2 py-0.5 rounded text-[11px] text-slate-600 dark:text-slate-400">
+              <span className="px-2 py-0.5 rounded text-[11px] text-zinc-600 dark:text-zinc-400">
                 +{techList.length - 4}
               </span>
             )}
@@ -83,17 +83,17 @@ function ProjectCard({ project }) {
         {/* Title & Description */}
         <div className="flex-1 space-y-1.5">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-bold text-sm sm:text-base text-slate-900 dark:text-slate-100 leading-snug">
+            <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-snug">
               {project.title}
             </h3>
             {project.year && (
-              <span className="text-xs text-slate-600 dark:text-slate-400 shrink-0 font-mono">
+              <span className="text-xs text-zinc-600 dark:text-zinc-400 shrink-0 font-mono">
                 {project.year}
               </span>
             )}
           </div>
           {project.description && (
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
+            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed line-clamp-3">
               {project.description}
             </p>
           )}
@@ -101,13 +101,13 @@ function ProjectCard({ project }) {
 
         {/* Links */}
         {(project.liveUrl || project.githubUrl) && (
-          <div className="flex items-center gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+          <div className="flex items-center gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium bg-orange-700 hover:bg-orange-800 text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
               >
                 <Globe size={13} aria-hidden="true" />
                 Live Demo
@@ -118,7 +118,7 @@ function ProjectCard({ project }) {
                 href={project.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
               >
                 <Github size={13} aria-hidden="true" />
                 GitHub
@@ -171,10 +171,10 @@ export default function ProjectsPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16">
       {/* Page Header */}
       <div className="mb-8 space-y-2">
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
           Proyek &amp; Karya
         </h1>
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
+        <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
           Kumpulan proyek yang pernah saya bangun, dari eksplorasi teknis hingga produk yang digunakan nyata.
           Tiap proyek adalah cerita tentang belajar dan bereksperimen.
         </p>
@@ -187,16 +187,16 @@ export default function ProjectsPage() {
             key={f.key}
             type="button"
             onClick={() => setFilter(f.key)}
-            className={`flex items-center gap-1.5 px-4 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${filter === f.key
-                ? 'bg-blue-600 text-white border-blue-600'
-                : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:border-blue-600 hover:text-blue-700 dark:hover:text-blue-400'
+            className={`flex items-center gap-1.5 px-4 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-sm font-medium transition-colors cursor-pointer border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${filter === f.key
+                ? 'bg-orange-700 text-white border-orange-700'
+                : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-300 dark:border-zinc-700 hover:border-orange-700 hover:text-orange-700 dark:hover:text-orange-400'
               }`}
           >
             <span>{f.label}</span>
             <span
               className={`text-xs font-mono px-1.5 py-0.5 rounded ${filter === f.key
                   ? 'bg-white/20 text-white'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400'
                 }`}
             >
               {f.count}
@@ -207,18 +207,18 @@ export default function ProjectsPage() {
 
       {/* Content */}
       {loading ? (
-        <div className="flex flex-col items-center justify-center gap-3 py-20 text-slate-600 dark:text-slate-400">
-          <Loader2 size={28} className="animate-spin text-blue-600 dark:text-blue-400" aria-hidden="true" />
+        <div className="flex flex-col items-center justify-center gap-3 py-20 text-zinc-600 dark:text-zinc-400">
+          <Loader2 size={28} className="animate-spin text-orange-700 dark:text-orange-400" aria-hidden="true" />
           <span className="text-sm">Memuat proyek...</span>
         </div>
       ) : filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-20 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-            <Code2 size={28} className="text-slate-600 dark:text-slate-400" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-2xl bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center">
+            <Code2 size={28} className="text-zinc-600 dark:text-zinc-400" aria-hidden="true" />
           </div>
           <div className="space-y-1">
-            <p className="font-semibold text-slate-800 dark:text-slate-200">Belum ada proyek</p>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
+            <p className="font-semibold text-zinc-800 dark:text-zinc-200">Belum ada proyek</p>
+            <p className="text-sm text-zinc-600 dark:text-zinc-400">
               {filter === 'semua'
                 ? 'Proyek akan muncul di sini setelah ditambahkan.'
                 : `Belum ada proyek dengan status "${STATUS_LABELS[filter] || filter}".`}

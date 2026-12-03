@@ -22,8 +22,8 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function PageLoader() {
   return (
-    <div className="min-h-[50vh] flex flex-col items-center justify-center gap-2 text-slate-400">
-      <Loader2 size={24} className="animate-spin text-blue-500" />
+    <div className="min-h-[50vh] flex flex-col items-center justify-center gap-2 text-zinc-600 dark:text-zinc-400">
+      <Loader2 size={24} className="animate-spin text-orange-700 dark:text-orange-400" aria-hidden="true" />
       <span className="text-xs">Memuat halaman...</span>
     </div>
   );
@@ -35,7 +35,7 @@ export default function App() {
       <AuthProvider>
         <Router>
           <AnalyticsTracker />
-          <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-200">
+          <div className="flex flex-col min-h-screen bg-[#f9f8f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
             <Navbar />
             <main className="flex-1 pb-20 md:pb-0">
               <Suspense fallback={<PageLoader />}>

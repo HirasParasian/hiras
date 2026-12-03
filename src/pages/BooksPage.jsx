@@ -80,14 +80,10 @@ export default function BooksPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
-            <BookOpen size={14} />
-            <span>Katalog & Koleksi Bacaan</span>
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100">
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100">
             Daftar Buku Saya
           </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 max-w-xl leading-relaxed">
             Koleksi buku fisik yang tersimpan di rak dan kotak saya, serta buku online/e-book yang pernah dan sedang saya telaah beserta catatan intisarinya.
           </p>
         </div>
@@ -98,19 +94,19 @@ export default function BooksPage() {
             <button
               type="button"
               onClick={downloadBookTemplate}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-medium text-slate-700 dark:text-slate-300 transition-colors shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 transition-colors cursor-pointer"
               title="Download Template Excel (.xlsx)"
             >
-              <Download size={14} className="text-emerald-500" />
+              <Download size={14} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <span>Download Template Excel</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsExcelModalOpen(true)}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium transition-colors shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 min-h-[44px] sm:min-h-0 sm:py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-medium transition-colors cursor-pointer"
             >
-              <FileSpreadsheet size={14} />
+              <FileSpreadsheet size={14} aria-hidden="true" />
               <span>Bulk Upload Excel</span>
             </button>
           </div>
@@ -118,16 +114,16 @@ export default function BooksPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-xs">
+      <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
         {/* Search Input */}
         <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
           <input
             type="text"
             placeholder="Cari judul buku, penulis, atau genre..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full pl-9 pr-3 py-2 text-sm rounded-lg border border-zinc-200 dark:border-zinc-800 bg-[#f9f8f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-orange-700"
           />
         </div>
 
@@ -138,10 +134,10 @@ export default function BooksPage() {
               key={status}
               type="button"
               onClick={() => setStatusFilter(status)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
+              className={`px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 ${
                 statusFilter === status
-                  ? 'bg-blue-600 text-white shadow-xs'
-                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  ? 'bg-orange-700 text-white'
+                  : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-zinc-100'
               }`}
             >
               {status}
@@ -149,11 +145,12 @@ export default function BooksPage() {
           ))}
 
           {/* Format Toggle */}
-          <div className="w-[1px] h-5 bg-slate-200 dark:border-slate-800 mx-1"></div>
+          <div className="w-[1px] h-5 bg-zinc-200 dark:bg-zinc-800 mx-1"></div>
           <select
             value={formatFilter}
             onChange={(e) => setFormatFilter(e.target.value)}
-            className="px-2.5 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 focus:outline-none"
+            aria-label="Filter format buku"
+            className="px-2.5 min-h-[44px] sm:min-h-0 sm:py-1.5 text-xs rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 focus:outline-none focus:ring-2 focus:ring-orange-700"
           >
             <option value="Semua">Semua Format</option>
             <option value="fisik">Buku Fisik</option>
@@ -164,13 +161,13 @@ export default function BooksPage() {
 
       {/* Book Grid */}
       {loading ? (
-        <div className="py-20 text-center text-sm text-slate-500">
+        <div className="py-20 text-center text-sm text-zinc-600 dark:text-zinc-400">
           Memuat daftar buku dari koleksi...
         </div>
       ) : filteredBooks.length === 0 ? (
-        <div className="py-20 text-center rounded-2xl border border-dashed border-slate-300 dark:border-slate-800 p-8">
-          <BookOpen size={32} className="mx-auto text-slate-400 mb-2" />
-          <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
+        <div className="py-20 text-center rounded-xl border border-dashed border-zinc-300 dark:border-zinc-800 p-8">
+          <BookOpen size={32} className="mx-auto text-zinc-500 mb-2" aria-hidden="true" />
+          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
             Tidak ada buku yang sesuai dengan pencarian.
           </p>
           <button
@@ -180,7 +177,7 @@ export default function BooksPage() {
               setStatusFilter('Semua');
               setFormatFilter('Semua');
             }}
-            className="mt-3 text-xs text-blue-500 underline"
+            className="mt-3 text-xs text-orange-700 dark:text-orange-400 underline cursor-pointer"
           >
             Reset Semua Filter
           </button>
@@ -191,40 +188,40 @@ export default function BooksPage() {
             <div
               key={book.id}
               onClick={() => setSelectedBook(book)}
-              className="group flex flex-col p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 hover:border-blue-500 dark:hover:border-blue-500 transition-all hover:-translate-y-1 cursor-pointer shadow-xs"
+              className="group flex flex-col p-3 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 hover:border-orange-700 dark:hover:border-orange-400 transition-colors cursor-pointer"
             >
               {/* Cover Aspect Ratio 3:4 */}
-              <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-3 relative">
+              <div className="aspect-[3/4] w-full rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 mb-3 relative">
                 <img
                   src={book.cover || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=600&q=80'}
                   alt={book.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
 
                 {/* Status Badge */}
                 <span
-                  className={`absolute top-2 right-2 px-2 py-0.5 rounded-md text-[10px] font-medium backdrop-blur-md shadow-xs ${
+                  className={`absolute top-2 right-2 px-2 py-0.5 rounded text-[10px] font-medium ${
                     book.status === 'Selesai Dibaca'
-                      ? 'bg-emerald-950/80 text-emerald-300 border border-emerald-800/50'
+                      ? 'bg-emerald-950/90 text-emerald-200'
                       : book.status === 'Sedang Dibaca'
-                      ? 'bg-blue-950/80 text-blue-300 border border-blue-800/50'
-                      : 'bg-amber-950/80 text-amber-300 border border-amber-800/50'
+                      ? 'bg-orange-950/90 text-orange-200'
+                      : 'bg-zinc-950/90 text-zinc-200'
                   }`}
                 >
                   {book.status}
                 </span>
 
                 {/* Format Pill (Fisik / Online) */}
-                <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider bg-black/70 text-slate-200 backdrop-blur-xs flex items-center gap-1">
+                <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-zinc-950/85 text-zinc-100 flex items-center gap-1">
                   {book.format === 'fisik' ? (
                     <>
-                      <MapPin size={10} />
+                      <MapPin size={10} className="text-emerald-400" aria-hidden="true" />
                       <span>Fisik</span>
                     </>
                   ) : (
                     <>
-                      <Globe size={10} />
+                      <Globe size={10} className="text-orange-400" aria-hidden="true" />
                       <span>Online</span>
                     </>
                   )}
@@ -232,13 +229,13 @@ export default function BooksPage() {
               </div>
 
               {/* Title & Author */}
-              <span className="text-[10px] font-mono text-blue-600 dark:text-blue-400 font-medium mb-1 line-clamp-1">
+              <span className="text-[11px] font-mono text-orange-700 dark:text-orange-400 font-medium mb-1 line-clamp-1">
                 {book.genre || 'Umum'}
               </span>
-              <h3 className="font-bold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug group-hover:text-blue-500 transition-colors">
+              <h3 className="font-bold text-xs sm:text-sm text-zinc-900 dark:text-zinc-100 line-clamp-2 leading-snug group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors">
                 {book.title}
               </h3>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 line-clamp-1 mt-0.5">
                 {book.author}
               </p>
 
@@ -251,7 +248,7 @@ export default function BooksPage() {
                     className={
                       s <= (book.rating || 5)
                         ? 'fill-amber-400 text-amber-400'
-                        : 'text-slate-300 dark:text-slate-700'
+                        : 'text-zinc-300 dark:text-zinc-700'
                     }
                   />
                 ))}
