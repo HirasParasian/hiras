@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   BookOpen,
@@ -8,12 +8,59 @@ import {
   Globe,
   Briefcase,
   Code2,
+  Clock,
+  ChevronRight,
 } from 'lucide-react';
 import { defaultProfile, defaultBooks, defaultArticles } from '../data/defaultData';
 import { fetchBooks, fetchArticles, fetchSiteStats, fetchBioProfile } from '../services/firebase';
 import { getDynamicStats } from '../utils/stats';
 import { usePageSEO } from '../hooks/usePageSEO';
 import KoalaMascot from '../components/KoalaMascot';
+
+/**
+ * Animates numeric stat values smoothly on mount while preserving non-numeric suffixes (e.g. "+").
+ */
+function AnimatedStatValue({ value }) {
+  const stringVal = String(value ?? '');
+  const match = stringVal.match(/^(\d+)(.*)$/);
+  const target = match ? parseInt(match[1], 10) : null;
+  const suffix = match ? match[2] : '';
+
+  const [displayNum, setDisplayNum] = useState(() => {
+    if (target === null) return 0;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return target;
+    }
+    return 0;
+  });
+
+  useEffect(() => {
+    if (target === null) return;
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayNum(target);
+      return;
+    }
+
+    let frameId;
+    const duration = 550;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setDisplayNum(Math.round(target * eased));
+      if (progress < 1) {
+        frameId = requestAnimationFrame(step);
+      }
+    };
+
+    frameId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frameId);
+  }, [target]);
+
+  if (target === null) return <>{stringVal}</>;
+  return <>{`${displayNum}${suffix}`}</>;
+}
 
 export default function HomePage() {
   usePageSEO({
@@ -78,33 +125,60 @@ export default function HomePage() {
     completedProjects: siteStats.completedProjects || '20+',
   });
 
+  const statusNotes = useMemo(() => {
+    const base = profile.statusBadge || profile.status || defaultProfile.statusBadge;
+    const notes = [base];
+    if (currentlyReading[0]?.title) {
+      notes.push(`Sedang membaca: ${currentlyReading[0].title}`);
+    }
+    if (publishedArticles[0]?.title) {
+      notes.push(`Tulisan terbaru: ${publishedArticles[0].title}`);
+    }
+    return [...new Set(notes.filter(Boolean))];
+  }, [profile.statusBadge, profile.status, currentlyReading, publishedArticles]);
+
+  const [noteIdx, setNoteIdx] = useState(0);
+
+  useEffect(() => {
+    if (statusNotes.length <= 1) return;
+    const timer = setInterval(() => {
+      setNoteIdx((prev) => (prev + 1) % statusNotes.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [statusNotes.length]);
+
+  const activeNote = statusNotes[noteIdx % statusNotes.length] || defaultProfile.statusBadge;
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-14 sm:space-y-20">
       {/* Hero Introduction */}
-      <section className="space-y-6 hero-enter">
+      <section className="space-y-6">
         <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-6 sm:gap-10">
           <div className="space-y-4 flex-1 min-w-0">
-            <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
-              {profile.statusBadge || profile.status || defaultProfile.statusBadge}
-            </p>
-            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
+            <div className="hero-stagger-1 min-h-[20px] flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-orange-700 dark:bg-orange-400 shrink-0" aria-hidden="true" />
+              <p key={activeNote} className="status-note-enter truncate">
+                {activeNote}
+              </p>
+            </div>
+            <h1 className="hero-stagger-2 text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
               Halo, Saya{' '}
-              <span className="text-orange-700 dark:text-orange-400">
+              <span className="ink-underline text-orange-700 dark:text-orange-400">
                 {profile.name || defaultProfile.name}
               </span>
               .
             </h1>
-            <p className="text-base sm:text-xl text-zinc-700 dark:text-zinc-300 font-normal max-w-2xl leading-relaxed">
+            <p className="hero-stagger-3 text-base sm:text-xl text-zinc-700 dark:text-zinc-300 font-normal max-w-2xl leading-relaxed">
               {profile.bio || defaultProfile.bio}
             </p>
           </div>
 
-          <div className="self-start sm:self-center shrink-0">
+          <div className="hero-stagger-2 self-start sm:self-center shrink-0">
             <KoalaMascot />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-1">
+        <div className="hero-stagger-4 flex flex-wrap items-center gap-3 pt-1">
           <Link
             to="/list-book"
             className="flex items-center gap-2 px-4 min-h-[44px] rounded-lg bg-orange-700 hover:bg-orange-800 text-white font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-950"
@@ -151,7 +225,7 @@ export default function HomePage() {
                 >
                   <div className="flex items-center justify-between gap-2">
                     <dd className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 font-mono tabular-nums group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors">
-                      {stat.value}
+                      <AnimatedStatValue value={stat.value} />
                     </dd>
                     <span className="p-1.5 rounded-md bg-orange-50 dark:bg-orange-950/50 text-orange-700 dark:text-orange-400">
                       <Icon size={15} aria-hidden="true" />
@@ -238,43 +312,112 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-b border-zinc-200 dark:border-zinc-800">
-          {publishedArticles.slice(0, 4).map((art) => (
-            <Link
-              key={art.id}
-              to={`/artikel/${art.shortId || art.id}`}
-              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 hover:bg-zinc-100/70 dark:hover:bg-zinc-900/50 -mx-2 px-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
-            >
-              <div className="space-y-1 min-w-0 flex-1">
-                <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
-                  <span>{art.readTime || '3 menit'}</span>
-                  <span aria-hidden="true">/</span>
-                  <span className="text-orange-700 dark:text-orange-400 font-sans font-medium">
-                    {Array.isArray(art.tags) ? art.tags[0] : 'Teknologi'}
-                  </span>
-                </div>
-                <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 transition-colors leading-snug">
-                  {art.title}
-                </h3>
-                {art.summary && (
-                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 max-w-2xl">
-                    {art.summary}
-                  </p>
-                )}
+        {publishedArticles.length > 0 ? (
+          <div className="space-y-4">
+            {/* Lead Featured Article */}
+            {(() => {
+              const lead = publishedArticles[0];
+              return (
+                <Link
+                  to={`/artikel/${lead.shortId || lead.id}`}
+                  className="group flex flex-col sm:flex-row sm:items-stretch justify-between gap-5 p-4 sm:p-5 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-orange-700/40 dark:hover:border-orange-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+                >
+                  <div className="flex flex-col justify-between gap-3 flex-1 min-w-0">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
+                        <span className="px-2 py-0.5 rounded bg-orange-50 text-orange-800 dark:bg-orange-950/70 dark:text-orange-300 border border-orange-200/70 dark:border-orange-900 font-sans font-medium">
+                          {Array.isArray(lead.tags) && lead.tags[0] ? lead.tags[0] : 'Catatan'}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400">
+                          <Clock size={12} aria-hidden="true" />
+                          {lead.readTime || '3 menit'}
+                        </span>
+                        {lead.date && (
+                          <span className="text-zinc-500 dark:text-zinc-400">
+                            · {lead.date}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="font-bold text-lg sm:text-xl text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-1 transition-all duration-200 leading-snug">
+                        {lead.title}
+                      </h3>
+
+                      <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 max-w-2xl leading-relaxed">
+                        {lead.summary || 'Catatan dan tulisan terbaru seputar rekayasa perangkat lunak, buku, dan hal-hal yang sedang saya pelajari.'}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-1 text-xs font-medium text-orange-700 dark:text-orange-400 pt-1">
+                      <span>Baca tulisan</span>
+                      <ChevronRight
+                        size={14}
+                        aria-hidden="true"
+                        className="group-hover:translate-x-0.5 transition-transform duration-200"
+                      />
+                    </div>
+                  </div>
+
+                  {lead.coverImage && (
+                    <div className="w-full sm:w-52 aspect-video sm:aspect-[16/10] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-800">
+                      <img
+                        src={lead.coverImage}
+                        alt={lead.title}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+                  )}
+                </Link>
+              );
+            })()}
+
+            {/* Additional Articles Ledger */}
+            {publishedArticles.length > 1 && (
+              <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/70 dark:bg-zinc-900/40 divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
+                {publishedArticles.slice(1, 4).map((art) => (
+                  <Link
+                    key={art.id}
+                    to={`/artikel/${art.shortId || art.id}`}
+                    className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700"
+                  >
+                    <div className="space-y-1 min-w-0 flex-1">
+                      <div className="flex items-center gap-2 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                        <span>{art.readTime || '3 menit'}</span>
+                        <span aria-hidden="true">/</span>
+                        <span className="text-orange-700 dark:text-orange-400 font-sans font-medium">
+                          {Array.isArray(art.tags) && art.tags[0] ? art.tags[0] : 'Teknologi'}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-1 transition-all duration-200 leading-snug">
+                        {art.title}
+                      </h3>
+                      {art.summary && (
+                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 max-w-2xl">
+                          {art.summary}
+                        </p>
+                      )}
+                    </div>
+                    {art.coverImage && (
+                      <div className="w-full sm:w-28 aspect-video rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-800">
+                        <img
+                          src={art.coverImage}
+                          alt={art.title}
+                          className="w-full h-full object-cover"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+                  </Link>
+                ))}
               </div>
-              {art.coverImage && (
-                <div className="w-full sm:w-28 aspect-video rounded-lg overflow-hidden bg-zinc-100 dark:bg-zinc-800 shrink-0 border border-zinc-200 dark:border-zinc-800">
-                  <img
-                    src={art.coverImage}
-                    alt={art.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-              )}
-            </Link>
-          ))}
-        </div>
+            )}
+          </div>
+        ) : (
+          <p className="text-sm text-zinc-600 dark:text-zinc-400 py-6 border-y border-zinc-200 dark:border-zinc-800">
+            Belum ada artikel yang diterbitkan saat ini.
+          </p>
+        )}
       </section>
 
       {/* Featured Book Shelf Grid Preview */}

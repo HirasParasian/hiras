@@ -130,15 +130,88 @@ input, textarea {
   animation: hero-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.hero-stagger-1 {
+  animation: hero-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0ms both;
+}
+
+.hero-stagger-2 {
+  animation: hero-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+.hero-stagger-3 {
+  animation: hero-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.hero-stagger-4 {
+  animation: hero-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) 210ms both;
+}
+
+@keyframes ink-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.ink-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.ink-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.04em;
+  height: 3px;
+  border-radius: 9999px;
+  background-color: #c2410c;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: ink-draw 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+}
+
+.dark .ink-underline::after {
+  background-color: #fb923c;
+}
+
+@keyframes status-note-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.status-note-enter {
+  animation: status-note-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .koala-svg,
   .koala-eyes,
   .koala-ear-left,
   .koala-ear-right,
   .koala-paw-right,
-  .hero-enter {
+  .hero-enter,
+  .hero-stagger-1,
+  .hero-stagger-2,
+  .hero-stagger-3,
+  .hero-stagger-4,
+  .status-note-enter {
     animation: none !important;
     transition: none !important;
+  }
+
+  .ink-underline::after {
+    animation: none !important;
+    transform: scaleX(1) !important;
   }
 }
 
