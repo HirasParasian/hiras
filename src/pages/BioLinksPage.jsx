@@ -32,6 +32,7 @@ import {
   deleteGuestbookNote,
 } from '../services/firebase';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import ThemeToggle from '../components/ThemeToggle';
 import { usePageSEO } from '../hooks/usePageSEO';
 
@@ -342,6 +343,7 @@ export default function BioLinksPage() {
 
 function GuestbookSection() {
   const { currentUser, isAdmin, loginGoogle } = useAuth();
+  const { showToast } = useToast();
   const [notes, setNotes] = useState([]);
   const [nameInput, setNameInput] = useState('');
   const [messageInput, setMessageInput] = useState('');
@@ -379,8 +381,10 @@ function GuestbookSection() {
       });
       setNotes((prev) => [saved, ...prev]);
       setMessageInput('');
+      showToast('Catatan berhasil ditempel di Buku Tamu.');
     } catch {
       setErrorMsg('Gagal mengirim catatan. Coba lagi nanti.');
+      showToast('Gagal mengirim catatan.', 'error');
     } finally {
       setSubmitting(false);
     }
@@ -390,8 +394,10 @@ function GuestbookSection() {
     try {
       await deleteGuestbookNote(id);
       setNotes((prev) => prev.filter((n) => n.id !== id));
+      showToast('Catatan dihapus.');
     } catch {
       setErrorMsg('Gagal menghapus catatan.');
+      showToast('Gagal menghapus catatan.', 'error');
     }
   };
 

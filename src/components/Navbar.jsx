@@ -1,13 +1,36 @@
 import React, { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Home, BookOpen, PenTool, User, ShieldCheck, Code2, Search } from 'lucide-react';
+import { Home, BookOpen, PenTool, User, ShieldCheck, Code2, Search, Bookmark } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import QuickSearchModal from './QuickSearchModal';
+import SavedItemsModal from './SavedItemsModal';
 import { useAuth } from '../context/AuthContext';
+import { fetchUserInteractions } from '../services/firebase';
 
 export default function Navbar() {
-  const { isAdmin } = useAuth();
+  const { currentUser, isAdmin } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
+  const [savedOpen, setSavedOpen] = useState(false);
+  const [savedCount, setSavedCount] = useState(0);
+
+  useEffect(() => {
+    if (!currentUser?.uid) {
+      setSavedCount(0);
+      return;
+    }
+
+    const loadCount = () => {
+      fetchUserInteractions(currentUser.uid).then((data) => {
+        const art = Array.isArray(data.savedArticles) ? data.savedArticles.length : 0;
+        const prj = Array.isArray(data.savedProjects) ? data.savedProjects.length : 0;
+        setSavedCount(art + prj);
+      });
+    };
+
+    loadCount();
+    window.addEventListener('hiras-interactions-updated', loadCount);
+    return () => window.removeEventListener('hiras-interactions-updated', loadCount);
+  }, [currentUser?.uid]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -106,6 +129,17 @@ export default function Navbar() {
                 Ctrl K
               </kbd>
             </button>
+            {currentUser && (
+              <button
+                type="button"
+                onClick={() => setSavedOpen(true)}
+                title="Simpanan Saya"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border border-orange-200 dark:border-orange-900 bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+              >
+                <Bookmark size={13} className="fill-current" aria-hidden="true" />
+                <span className="font-mono tabular-nums">{savedCount}</span>
+              </button>
+            )}
             {isAdmin && (
               <Link
                 to="/admin"
@@ -153,6 +187,17 @@ export default function Navbar() {
           >
             <Search size={18} aria-hidden="true" />
           </button>
+          {currentUser && (
+            <button
+              type="button"
+              onClick={() => setSavedOpen(true)}
+              aria-label="Simpanan Saya"
+              className="flex items-center gap-1 px-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-900 cursor-pointer"
+            >
+              <Bookmark size={14} className="fill-current" aria-hidden="true" />
+              <span className="font-mono tabular-nums">{savedCount}</span>
+            </button>
+          )}
           {isAdmin && (
             <Link
               to="/admin"
@@ -201,6 +246,7 @@ export default function Navbar() {
       </nav>
 
       <QuickSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
+      <SavedItemsModal isOpen={savedOpen} onClose={() => setSavedOpen(false)} />
     </>
   );
 }

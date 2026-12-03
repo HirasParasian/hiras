@@ -230,6 +230,35 @@ input, textarea {
   animation: koala-zzz 3s ease-out 1.4s infinite;
 }
 
+@keyframes leaf-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, 95px) rotate(55deg);
+  }
+}
+
+.leaf-fall-1 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leaf-fall 9s ease-in-out 1s infinite;
+}
+
+.leaf-fall-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leaf-fall 11s ease-in-out 5.5s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .koala-svg,
   .koala-eyes,
@@ -244,7 +273,9 @@ input, textarea {
   .status-note-enter,
   .tree-sway,
   .koala-zzz-1,
-  .koala-zzz-2 {
+  .koala-zzz-2,
+  .leaf-fall-1,
+  .leaf-fall-2 {
     animation: none !important;
     transition: none !important;
   }

@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
-function EucalyptusLeft({ sleeping, onToggleSleep }) {
+function EucalyptusLeft({ sleeping, reaction, onToggleSleep }) {
   return (
     <div className="fixed left-1 2xl:left-5 bottom-0 z-10 hidden xl:block pointer-events-none select-none">
+      {reaction && (
+        <div className="mb-1 ml-10 inline-block px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 shadow-xs">
+          {reaction}
+        </div>
+      )}
       <button
         type="button"
         onClick={onToggleSleep}
@@ -42,6 +47,10 @@ function EucalyptusLeft({ sleeping, onToggleSleep }) {
             <ellipse cx="106" cy="98" rx="15" ry="7.5" transform="rotate(-15 106 98)" className="fill-emerald-700/25 dark:fill-emerald-500/20" />
             <ellipse cx="116" cy="116" rx="13" ry="6.5" transform="rotate(22 116 116)" className="fill-emerald-700/20 dark:fill-emerald-500/15" />
           </g>
+
+          {/* Drifting Eucalyptus Leaves */}
+          <ellipse cx="46" cy="76" rx="5.5" ry="2.8" className="leaf-fall-1 fill-emerald-700/35 dark:fill-emerald-400/30" />
+          <ellipse cx="96" cy="108" rx="4.5" ry="2.3" className="leaf-fall-2 fill-emerald-700/30 dark:fill-emerald-400/25" />
 
           {/* Clinging Koala on Branch */}
           <g className="koala-svg">
@@ -95,9 +104,16 @@ function EucalyptusLeft({ sleeping, onToggleSleep }) {
   );
 }
 
-function EucalyptusRight({ sleeping, onToggleSleep }) {
+function EucalyptusRight({ sleeping, reaction, onToggleSleep }) {
   return (
     <div className="fixed right-1 2xl:right-5 bottom-0 z-10 hidden xl:block pointer-events-none select-none">
+      {reaction && (
+        <div className="mb-1 mr-10 flex justify-end">
+          <span className="inline-block px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 shadow-xs">
+            {reaction}
+          </span>
+        </div>
+      )}
       <button
         type="button"
         onClick={onToggleSleep}
@@ -136,6 +152,10 @@ function EucalyptusRight({ sleeping, onToggleSleep }) {
             <ellipse cx="32" cy="116" rx="15" ry="7.5" transform="rotate(16 32 116)" className="fill-emerald-700/25 dark:fill-emerald-500/20" />
             <ellipse cx="22" cy="134" rx="13" ry="6.5" transform="rotate(-22 22 134)" className="fill-emerald-700/20 dark:fill-emerald-500/15" />
           </g>
+
+          {/* Drifting Eucalyptus Leaves */}
+          <ellipse cx="86" cy="84" rx="5.5" ry="2.8" className="leaf-fall-2 fill-emerald-700/35 dark:fill-emerald-400/30" />
+          <ellipse cx="38" cy="122" rx="4.5" ry="2.3" className="leaf-fall-1 fill-emerald-700/30 dark:fill-emerald-400/25" />
 
           {/* Resting Koala on Right Branch */}
           <g className="koala-svg">
@@ -190,6 +210,8 @@ export default function MarginKoalaTrees() {
   const { pathname } = useLocation();
   const [leftSleeping, setLeftSleeping] = useState(false);
   const [rightSleeping, setRightSleeping] = useState(true);
+  const [leftReaction, setLeftReaction] = useState('');
+  const [rightReaction, setRightReaction] = useState('');
 
   // Alternate naps naturally every 14s so one koala occasionally drifts off to sleep
   useEffect(() => {
@@ -200,6 +222,24 @@ export default function MarginKoalaTrees() {
     return () => clearInterval(timer);
   }, []);
 
+  const handleToggleLeft = () => {
+    setLeftSleeping((prev) => {
+      const next = !prev;
+      setLeftReaction(next ? 'Zzz...' : 'Hoam~ Halo!');
+      setTimeout(() => setLeftReaction(''), 2000);
+      return next;
+    });
+  };
+
+  const handleToggleRight = () => {
+    setRightSleeping((prev) => {
+      const next = !prev;
+      setRightReaction(next ? 'Zzz...' : 'Hoam~ Halo!');
+      setTimeout(() => setRightReaction(''), 2000);
+      return next;
+    });
+  };
+
   // Keep admin & private concert pages distraction-free
   if (pathname.startsWith('/admin') || pathname.startsWith('/fancam')) {
     return null;
@@ -207,8 +247,8 @@ export default function MarginKoalaTrees() {
 
   return (
     <>
-      <EucalyptusLeft sleeping={leftSleeping} onToggleSleep={() => setLeftSleeping((s) => !s)} />
-      <EucalyptusRight sleeping={rightSleeping} onToggleSleep={() => setRightSleeping((s) => !s)} />
+      <EucalyptusLeft sleeping={leftSleeping} reaction={leftReaction} onToggleSleep={handleToggleLeft} />
+      <EucalyptusRight sleeping={rightSleeping} reaction={rightReaction} onToggleSleep={handleToggleRight} />
     </>
   );
 }

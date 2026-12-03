@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Heart, Bookmark, LogOut } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import {
   fetchContentLikesCount,
   fetchUserInteractions,
@@ -9,6 +10,7 @@ import {
 
 export default function InteractionBar({ type, contentId }) {
   const { currentUser, loginGoogle, logout } = useAuth();
+  const { showToast } = useToast();
   const [liked, setLiked] = useState(false);
   const [saved, setSaved] = useState(false);
   const [likesCount, setLikesCount] = useState(0);
@@ -77,14 +79,18 @@ export default function InteractionBar({ type, contentId }) {
       if (action === 'like') {
         setLiked(res.active);
         if (typeof res.likesCount === 'number') setLikesCount(res.likesCount);
+        showToast(res.active ? 'Ditambahkan ke daftar suka.' : 'Batal menyukai.', 'like');
       } else {
         setSaved(res.active);
+        window.dispatchEvent(new CustomEvent('hiras-interactions-updated'));
+        showToast(res.active ? 'Tersimpan di akun Google kamu.' : 'Dihapus dari simpanan.', 'save');
       }
     } catch (err) {
       if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') {
         setFeedback('Login Google dibatalkan.');
       } else {
         setFeedback('Gagal menyimpan ke Firebase. Coba lagi nanti.');
+        showToast('Gagal menyimpan ke Firebase.', 'error');
       }
     } finally {
       setBusyAction(null);

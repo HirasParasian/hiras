@@ -2,6 +2,7 @@ import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
+import { ToastProvider } from './context/ToastContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import AnalyticsTracker from './components/AnalyticsTracker';
@@ -35,7 +36,8 @@ export default function App() {
   return (
     <ThemeProvider>
       <AuthProvider>
-        <Router>
+        <ToastProvider>
+          <Router>
           <AnalyticsTracker />
           <div className="flex flex-col min-h-screen bg-[#f9f8f6] dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 transition-colors duration-200">
             <Navbar />
@@ -60,7 +62,8 @@ export default function App() {
             <Footer />
             <MarginKoalaTrees />
           </div>
-        </Router>
+          </Router>
+        </ToastProvider>
       </AuthProvider>
     </ThemeProvider>
   );
