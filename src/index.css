@@ -30,6 +30,118 @@ input, textarea {
   caret-color: #fb923c;
 }
 
+/* Koala & Notebook Subtle Motion */
+@keyframes koala-breathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes koala-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes koala-ear-twitch {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-5deg);
+  }
+  65% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes koala-wave {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-18deg) translateY(-4px);
+  }
+  50% {
+    transform: rotate(8deg) translateY(-2px);
+  }
+  75% {
+    transform: rotate(-14deg) translateY(-4px);
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.koala-svg {
+  animation: koala-breathe 4.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.koala-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: koala-blink 4.8s ease-in-out infinite;
+}
+
+.koala-ear-left {
+  transform-box: fill-box;
+  transform-origin: bottom right;
+}
+
+.koala-ear-right {
+  transform-box: fill-box;
+  transform-origin: bottom left;
+}
+
+.koala-paw-right {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.group:hover .koala-ear-left,
+.koala-active .koala-ear-left {
+  animation: koala-ear-twitch 0.6s ease-in-out;
+}
+
+.group:hover .koala-ear-right,
+.koala-active .koala-ear-right {
+  animation: koala-ear-twitch 0.6s ease-in-out reverse;
+}
+
+.koala-active .koala-paw-right {
+  animation: koala-wave 0.8s ease-in-out;
+}
+
+.hero-enter {
+  animation: hero-enter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .koala-svg,
+  .koala-eyes,
+  .koala-ear-left,
+  .koala-ear-right,
+  .koala-paw-right,
+  .hero-enter {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

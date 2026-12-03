@@ -11,6 +11,7 @@ import { defaultProfile, defaultBooks, defaultArticles } from '../data/defaultDa
 import { fetchBooks, fetchArticles, fetchSiteStats, fetchBioProfile } from '../services/firebase';
 import { getDynamicStats } from '../utils/stats';
 import { usePageSEO } from '../hooks/usePageSEO';
+import KoalaMascot from '../components/KoalaMascot';
 
 export default function HomePage() {
   usePageSEO({
@@ -78,21 +79,27 @@ export default function HomePage() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-14 sm:space-y-20">
       {/* Hero Introduction */}
-      <section className="space-y-6">
-        <div className="space-y-4">
-          <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
-            {profile.statusBadge || profile.status || defaultProfile.statusBadge}
-          </p>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
-            Halo, Saya{' '}
-            <span className="text-orange-700 dark:text-orange-400">
-              {profile.name || defaultProfile.name}
-            </span>
-            .
-          </h1>
-          <p className="text-base sm:text-xl text-zinc-700 dark:text-zinc-300 font-normal max-w-2xl leading-relaxed">
-            {profile.bio || defaultProfile.bio}
-          </p>
+      <section className="space-y-6 hero-enter">
+        <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-6 sm:gap-10">
+          <div className="space-y-4 flex-1 min-w-0">
+            <p className="text-xs font-mono text-zinc-600 dark:text-zinc-400">
+              {profile.statusBadge || profile.status || defaultProfile.statusBadge}
+            </p>
+            <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-100 leading-tight">
+              Halo, Saya{' '}
+              <span className="text-orange-700 dark:text-orange-400">
+                {profile.name || defaultProfile.name}
+              </span>
+              .
+            </h1>
+            <p className="text-base sm:text-xl text-zinc-700 dark:text-zinc-300 font-normal max-w-2xl leading-relaxed">
+              {profile.bio || defaultProfile.bio}
+            </p>
+          </div>
+
+          <div className="self-start sm:self-center shrink-0">
+            <KoalaMascot />
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -274,7 +281,7 @@ export default function HomePage() {
                 <img
                   src={book.cover}
                   alt={book.title}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
                   loading="lazy"
                 />
                 <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[10px] font-medium bg-zinc-950/85 text-white">
