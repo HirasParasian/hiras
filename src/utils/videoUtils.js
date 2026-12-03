@@ -49,7 +49,7 @@ export function parseVideoUrl(url) {
 
   // 3. Vimeo
   // Matches: vimeo.com/123456789
-  const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/[^\/]+\/videos\/|album\/(?:\d+\/)?video\/|video\/|)(\d+)/i);
+  const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:channels\/(?:\w+\/)?|groups\/[^/]+\/videos\/|album\/(?:\d+\/)?video\/|video\/|)(\d+)/i);
   if (vimeoMatch && vimeoMatch[1]) {
     const vimeoId = vimeoMatch[1];
     return {
@@ -93,7 +93,7 @@ export function parseVideoUrl(url) {
 
   // 6. YouTube (Tetap didukung jika suatu saat ingin digunakan)
   const ytMatch = cleanUrl.match(
-    /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=|shorts\/)|youtu\.be\/)([^"&?\/\s]{11})/i
+    /(?:youtube\.com\/(?:[^/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=|shorts\/)|youtu\.be\/)([^"&?/\s]{11})/i
   );
   if (ytMatch && ytMatch[1]) {
     const videoId = ytMatch[1];

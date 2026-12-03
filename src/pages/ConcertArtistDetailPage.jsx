@@ -12,7 +12,6 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Film,
   Search,
   ListMusic,
   Play,

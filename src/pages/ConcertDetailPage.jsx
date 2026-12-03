@@ -10,11 +10,6 @@ import {
   Share2,
   Check,
   ChevronRight,
-  ExternalLink,
-  Film,
-  Search,
-  ListMusic,
-  Play,
   Loader2,
   AlertCircle,
   Users,
@@ -22,7 +17,6 @@ import {
   KeyRound,
 } from 'lucide-react';
 import { fetchConcertEventById } from '../services/firebase';
-import { parseVideoUrl } from '../utils/videoUtils';
 import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function ConcertDetailPage() {

@@ -61,7 +61,7 @@ export const uploadToCloudinary = async (file, onProgress, folder = '') => {
             width: res.width,
             height: res.height,
           });
-        } catch (e) {
+        } catch {
           reject(new Error('Gagal memproses respon dari Cloudinary.'));
         }
       } else {

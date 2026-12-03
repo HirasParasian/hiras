@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ExternalLink, Play, AlertCircle, RefreshCw } from 'lucide-react';
+import { ExternalLink, Play, AlertCircle } from 'lucide-react';
 import { parseVideoUrl } from '../utils/videoUtils';
 
 export default function VideoPlayer({
