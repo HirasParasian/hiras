@@ -16,6 +16,7 @@ const ArticlesPage = lazy(() => import('./pages/ArticlesPage'));
 const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
 const BioLinksPage = lazy(() => import('./pages/BioLinksPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const UserProfilePage = lazy(() => import('./pages/UserProfilePage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const FancamPage = lazy(() => import('./pages/FancamPage'));
@@ -49,6 +50,7 @@ export default function App() {
                   <Route path="/artikel" element={<ArticlesPage />} />
                   <Route path="/artikel/:id" element={<ArticleDetailPage />} />
                   <Route path="/me" element={<BioLinksPage />} />
+                  <Route path="/profil" element={<UserProfilePage />} />
                   <Route path="/proyek" element={<ProjectsPage />} />
                   <Route path="/proyek/:id" element={<ProjectDetailPage />} />
                   <Route path="/fancam-list" element={<FancamPage />} />

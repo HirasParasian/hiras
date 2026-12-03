@@ -3,14 +3,12 @@ import { NavLink, Link } from 'react-router-dom';
 import { Home, BookOpen, PenTool, User, ShieldCheck, Code2, Search, Bookmark } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import QuickSearchModal from './QuickSearchModal';
-import SavedItemsModal from './SavedItemsModal';
 import { useAuth } from '../context/AuthContext';
 import { fetchUserInteractions } from '../services/firebase';
 
 export default function Navbar() {
   const { currentUser, isAdmin } = useAuth();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [savedOpen, setSavedOpen] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
 
   useEffect(() => {
@@ -130,15 +128,25 @@ export default function Navbar() {
               </kbd>
             </button>
             {currentUser && (
-              <button
-                type="button"
-                onClick={() => setSavedOpen(true)}
-                title="Simpanan Saya"
-                className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border border-orange-200 dark:border-orange-900 bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+              <Link
+                to="/profil"
+                title="Profil & Simpanan Saya"
+                className="flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full text-xs font-medium border border-orange-200 dark:border-orange-900 bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 hover:bg-orange-100 dark:hover:bg-orange-900/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
               >
-                <Bookmark size={13} className="fill-current" aria-hidden="true" />
+                {currentUser.photoURL ? (
+                  <img
+                    src={currentUser.photoURL}
+                    alt={currentUser.displayName || 'Profil'}
+                    className="w-5 h-5 rounded-full object-cover"
+                  />
+                ) : (
+                  <span className="w-5 h-5 rounded-full bg-orange-700 text-white text-[10px] font-bold flex items-center justify-center">
+                    {(currentUser.displayName || currentUser.email || 'U').charAt(0).toUpperCase()}
+                  </span>
+                )}
+                <Bookmark size={12} className="fill-current" aria-hidden="true" />
                 <span className="font-mono tabular-nums">{savedCount}</span>
-              </button>
+              </Link>
             )}
             {isAdmin && (
               <Link
@@ -188,15 +196,14 @@ export default function Navbar() {
             <Search size={18} aria-hidden="true" />
           </button>
           {currentUser && (
-            <button
-              type="button"
-              onClick={() => setSavedOpen(true)}
-              aria-label="Simpanan Saya"
-              className="flex items-center gap-1 px-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-900 cursor-pointer"
+            <Link
+              to="/profil"
+              aria-label="Profil & Simpanan Saya"
+              className="flex items-center gap-1 px-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border border-orange-200 dark:border-orange-900"
             >
               <Bookmark size={14} className="fill-current" aria-hidden="true" />
               <span className="font-mono tabular-nums">{savedCount}</span>
-            </button>
+            </Link>
           )}
           {isAdmin && (
             <Link
@@ -246,7 +253,6 @@ export default function Navbar() {
       </nav>
 
       <QuickSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
-      <SavedItemsModal isOpen={savedOpen} onClose={() => setSavedOpen(false)} />
     </>
   );
 }

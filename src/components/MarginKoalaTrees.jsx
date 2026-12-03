@@ -4,12 +4,13 @@ import { useLocation } from 'react-router-dom';
 function EucalyptusLeft({ sleeping, reaction, onToggleSleep }) {
   return (
     <div className="fixed left-1 2xl:left-5 bottom-0 z-10 hidden xl:block pointer-events-none select-none">
-      {reaction && (
-        <div className="mb-1 ml-10 inline-block px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 shadow-xs">
-          {reaction}
-        </div>
-      )}
-      <button
+      <div className="relative">
+        {reaction && (
+          <div className="absolute top-[38px] left-[30px] z-20 whitespace-nowrap px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 shadow-xs">
+            {reaction}
+          </div>
+        )}
+        <button
         type="button"
         onClick={onToggleSleep}
         aria-label={sleeping ? 'Bangunkan koala di pohon kiri' : 'Koala di pohon kiri'}
@@ -99,7 +100,8 @@ function EucalyptusLeft({ sleeping, reaction, onToggleSleep }) {
             )}
           </g>
         </svg>
-      </button>
+        </button>
+      </div>
     </div>
   );
 }
@@ -107,14 +109,13 @@ function EucalyptusLeft({ sleeping, reaction, onToggleSleep }) {
 function EucalyptusRight({ sleeping, reaction, onToggleSleep }) {
   return (
     <div className="fixed right-1 2xl:right-5 bottom-0 z-10 hidden xl:block pointer-events-none select-none">
-      {reaction && (
-        <div className="mb-1 mr-10 flex justify-end">
-          <span className="inline-block px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 shadow-xs">
+      <div className="relative">
+        {reaction && (
+          <div className="absolute top-[52px] right-[30px] z-20 whitespace-nowrap px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-[11px] font-medium text-zinc-700 dark:text-zinc-200 shadow-xs">
             {reaction}
-          </span>
-        </div>
-      )}
-      <button
+          </div>
+        )}
+        <button
         type="button"
         onClick={onToggleSleep}
         aria-label={sleeping ? 'Bangunkan koala di pohon kanan' : 'Koala di pohon kanan'}
@@ -201,7 +202,8 @@ function EucalyptusRight({ sleeping, reaction, onToggleSleep }) {
             )}
           </g>
         </svg>
-      </button>
+        </button>
+      </div>
     </div>
   );
 }
