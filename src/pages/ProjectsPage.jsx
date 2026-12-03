@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Code2, Globe, Loader2, ChevronRight } from 'lucide-react';
 import { Github } from '../components/Icons';
 import { fetchProjects } from '../services/firebase';
@@ -167,10 +167,28 @@ export default function ProjectsPage() {
     url: 'https://www.hiras.my.id/proyek',
   });
 
+  const [searchParams, setSearchParams] = useSearchParams();
   const [projects, setProjects] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [categoryFilter, setCategoryFilter] = useState('semua');
-  const [filter, setFilter] = useState('semua');
+
+  const rawCategory = searchParams.get('kategori');
+  const categoryFilter = rawCategory === 'mandiri' || rawCategory === 'kerja' ? rawCategory : 'semua';
+  const rawStatus = searchParams.get('status');
+  const filter = rawStatus === 'selesai' || rawStatus === 'ongoing' ? rawStatus : 'semua';
+
+  const setCategoryFilter = (nextCat) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextCat === 'semua') next.delete('kategori');
+    else next.set('kategori', nextCat);
+    setSearchParams(next, { replace: true });
+  };
+
+  const setFilter = (nextStatus) => {
+    const next = new URLSearchParams(searchParams);
+    if (nextStatus === 'semua') next.delete('status');
+    else next.set('status', nextStatus);
+    setSearchParams(next, { replace: true });
+  };
 
   useEffect(() => {
     const load = async () => {

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Clock, Share2, Check, ShieldAlert } from 'lucide-react';
-import { fetchArticleByShortId } from '../services/firebase';
+import { ArrowLeft, Clock, Share2, Check, ShieldAlert, ChevronRight } from 'lucide-react';
+import { fetchArticleByShortId, fetchArticles } from '../services/firebase';
 import { defaultArticles, defaultProfile } from '../data/defaultData';
 import { useAuth } from '../context/AuthContext';
 import { usePageSEO } from '../hooks/usePageSEO';
@@ -10,6 +10,7 @@ export default function ArticleDetailPage() {
   const { id } = useParams();
   const { isAdmin } = useAuth();
   const [article, setArticle] = useState(null);
+  const [nextArticle, setNextArticle] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
@@ -40,15 +41,22 @@ export default function ArticleDetailPage() {
       setLoading(true);
       try {
         // First try to fetch from Firestore by shortId
-        const cloudArticle = await fetchArticleByShortId(id);
-        if (cloudArticle) {
-          setArticle(cloudArticle);
+        const [cloudArticle, allArticles] = await Promise.all([
+          fetchArticleByShortId(id),
+          fetchArticles(true),
+        ]);
+        const current = cloudArticle || defaultArticles.find((a) => a.shortId === id || a.id === id) || null;
+        setArticle(current);
+
+        const pool = Array.isArray(allArticles) && allArticles.length > 0
+          ? allArticles
+          : defaultArticles.filter((a) => a.status === 'terbit');
+        if (current && pool.length > 1) {
+          const idx = pool.findIndex((a) => a.id === current.id || a.shortId === current.shortId);
+          const candidate = idx >= 0 ? pool[(idx + 1) % pool.length] : pool.find((a) => a.id !== current.id);
+          setNextArticle(candidate && candidate.id !== current.id ? candidate : null);
         } else {
-          // Fallback to local defaultArticles
-          const found = defaultArticles.find(
-            (a) => a.shortId === id || a.id === id
-          );
-          setArticle(found || null);
+          setNextArticle(null);
         }
       } catch (err) {
         console.warn('Error fetching article:', err);
@@ -56,6 +64,7 @@ export default function ArticleDetailPage() {
           (a) => a.shortId === id || a.id === id
         );
         setArticle(found || null);
+        setNextArticle(null);
       } finally {
         setLoading(false);
       }
@@ -240,6 +249,28 @@ export default function ArticleDetailPage() {
             </div>
           </div>
         </div>
+
+        {/* Next / Other Article Navigation */}
+        {nextArticle && (
+          <Link
+            to={`/artikel/${nextArticle.shortId || nextArticle.id}`}
+            className="group flex items-center justify-between gap-4 p-4 sm:p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-orange-700/40 dark:hover:border-orange-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+          >
+            <div className="space-y-1 min-w-0">
+              <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                Tulisan Lainnya
+              </span>
+              <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-1 transition-all duration-200 truncate">
+                {nextArticle.title}
+              </h3>
+            </div>
+            <ChevronRight
+              size={18}
+              aria-hidden="true"
+              className="text-zinc-400 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all shrink-0"
+            />
+          </Link>
+        )}
       </article>
     </>
   );

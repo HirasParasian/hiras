@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Globe, Share2, Check, Code2, Loader2 } from 'lucide-react';
+import { ArrowLeft, Globe, Share2, Check, Code2, Loader2, ChevronRight } from 'lucide-react';
 import { Github } from '../components/Icons';
-import { fetchProjectById } from '../services/firebase';
+import { fetchProjectById, fetchProjects } from '../services/firebase';
 import { usePageSEO } from '../hooks/usePageSEO';
 
 const STATUS_LABELS = {
@@ -29,6 +29,7 @@ function hasRichContent(html) {
 export default function ProjectDetailPage() {
   const { id } = useParams();
   const [project, setProject] = useState(null);
+  const [nextProject, setNextProject] = useState(null);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
@@ -58,11 +59,22 @@ export default function ProjectDetailPage() {
     const loadProject = async () => {
       setLoading(true);
       try {
-        const data = await fetchProjectById(id);
+        const [data, allProjects] = await Promise.all([
+          fetchProjectById(id),
+          fetchProjects(),
+        ]);
         setProject(data || null);
+        if (data && Array.isArray(allProjects) && allProjects.length > 1) {
+          const idx = allProjects.findIndex((p) => p.id === data.id);
+          const candidate = idx >= 0 ? allProjects[(idx + 1) % allProjects.length] : allProjects.find((p) => p.id !== data.id);
+          setNextProject(candidate && candidate.id !== data.id ? candidate : null);
+        } else {
+          setNextProject(null);
+        }
       } catch (err) {
         console.warn('Error fetching project:', err);
         setProject(null);
+        setNextProject(null);
       } finally {
         setLoading(false);
       }
@@ -286,6 +298,28 @@ export default function ProjectDetailPage() {
               </div>
             </div>
           </section>
+        )}
+
+        {/* Next / Other Project Navigation */}
+        {nextProject && (
+          <Link
+            to={`/proyek/${nextProject.slug || nextProject.id}`}
+            className="group flex items-center justify-between gap-4 p-4 sm:p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-orange-700/40 dark:hover:border-orange-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+          >
+            <div className="space-y-1 min-w-0">
+              <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+                Proyek Lainnya · {CATEGORY_LABELS[nextProject.category === 'kerja' ? 'kerja' : 'mandiri']}
+              </span>
+              <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-1 transition-all duration-200 truncate">
+                {nextProject.title}
+              </h3>
+            </div>
+            <ChevronRight
+              size={18}
+              aria-hidden="true"
+              className="text-zinc-400 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-0.5 transition-all shrink-0"
+            />
+          </Link>
         )}
       </article>
     </>

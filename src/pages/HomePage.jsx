@@ -12,7 +12,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { defaultProfile, defaultBooks, defaultArticles } from '../data/defaultData';
-import { fetchBooks, fetchArticles, fetchSiteStats, fetchBioProfile } from '../services/firebase';
+import { fetchBooks, fetchArticles, fetchProjects, fetchSiteStats, fetchBioProfile } from '../services/firebase';
 import { getDynamicStats } from '../utils/stats';
 import { usePageSEO } from '../hooks/usePageSEO';
 import KoalaMascot from '../components/KoalaMascot';
@@ -71,6 +71,7 @@ export default function HomePage() {
 
   const [books, setBooks] = useState(defaultBooks);
   const [articles, setArticles] = useState(defaultArticles);
+  const [projects, setProjects] = useState([]);
   const [profile, setProfile] = useState(() => {
     try {
       const cached = localStorage.getItem('hiras_bio_profile');
@@ -91,14 +92,16 @@ export default function HomePage() {
   useEffect(() => {
     const loadHighlights = async () => {
       try {
-        const [cloudBooks, cloudArticles, cloudStats, cloudProfile] = await Promise.all([
+        const [cloudBooks, cloudArticles, cloudProjects, cloudStats, cloudProfile] = await Promise.all([
           fetchBooks(),
           fetchArticles(true),
+          fetchProjects(),
           fetchSiteStats(),
           fetchBioProfile(),
         ]);
         if (Array.isArray(cloudBooks) && cloudBooks.length > 0) setBooks(cloudBooks);
         if (Array.isArray(cloudArticles)) setArticles(cloudArticles);
+        if (Array.isArray(cloudProjects)) setProjects(cloudProjects);
         if (cloudStats && cloudStats.completedProjects) setSiteStats(cloudStats);
         if (cloudProfile && cloudProfile.name) setProfile((prev) => ({ ...prev, ...cloudProfile }));
       } catch (err) {
@@ -118,6 +121,10 @@ export default function HomePage() {
   const currentlyReading = sortedBooks.filter((b) => b.status === 'Sedang Dibaca').slice(0, 2);
   const recentBooks = sortedBooks.slice(0, 4);
   const publishedArticles = articles.filter((a) => a.status === 'terbit');
+  const featuredProjects = useMemo(() => {
+    const featured = projects.filter((p) => p.featured);
+    return (featured.length > 0 ? featured : projects).slice(0, 2);
+  }, [projects]);
 
   const dynamicStats = getDynamicStats({
     booksCount: books.length,
@@ -419,6 +426,95 @@ export default function HomePage() {
           </p>
         )}
       </section>
+
+      {/* Featured Projects Preview */}
+      {featuredProjects.length > 0 && (
+        <section className="space-y-5">
+          <div className="flex items-end justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-3">
+            <div>
+              <h2 className="text-xl sm:text-2xl font-bold text-zinc-900 dark:text-zinc-100">
+                Proyek Pilihan
+              </h2>
+              <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 mt-0.5">
+                Beberapa karya mandiri dan sistem yang pernah saya bangun.
+              </p>
+            </div>
+
+            <Link
+              to="/proyek"
+              className="text-xs sm:text-sm font-medium text-orange-700 dark:text-orange-400 hover:underline shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
+            >
+              Semua Proyek
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {featuredProjects.map((project) => {
+              const techList = project.tech
+                ? project.tech.split(',').map((t) => t.trim()).filter(Boolean).slice(0, 3)
+                : [];
+              return (
+                <Link
+                  key={project.id}
+                  to={`/proyek/${project.slug || project.id}`}
+                  className="group flex flex-col justify-between gap-4 p-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 hover:border-orange-700/40 dark:hover:border-orange-400/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+                >
+                  <div className="space-y-3">
+                    {project.image && (
+                      <div className="w-full aspect-video rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800">
+                        <img
+                          src={project.image}
+                          alt={project.title}
+                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
+                          loading="lazy"
+                        />
+                      </div>
+                    )}
+
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2 text-[11px] font-mono">
+                        <span className="text-orange-700 dark:text-orange-400 font-sans font-medium">
+                          {project.category === 'kerja' ? 'Kerjaan Utama' : 'Proyek Mandiri'}
+                        </span>
+                        {project.year && (
+                          <span className="text-zinc-600 dark:text-zinc-400">{project.year}</span>
+                        )}
+                      </div>
+
+                      <h3 className="font-bold text-base text-zinc-900 dark:text-zinc-100 group-hover:text-orange-700 dark:group-hover:text-orange-400 group-hover:translate-x-1 transition-all duration-200 leading-snug">
+                        {project.title}
+                      </h3>
+
+                      {project.description && (
+                        <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2 leading-relaxed">
+                          {project.description}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <div className="flex flex-wrap gap-1.5">
+                      {techList.map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded text-[11px] font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-orange-700 dark:text-orange-400 shrink-0">
+                      <span>Detail</span>
+                      <ChevronRight size={13} aria-hidden="true" className="group-hover:translate-x-0.5 transition-transform duration-200" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {/* Featured Book Shelf Grid Preview */}
       <section className="space-y-5">

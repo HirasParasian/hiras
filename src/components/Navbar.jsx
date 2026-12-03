@@ -1,11 +1,36 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Home, BookOpen, PenTool, User, ShieldCheck, Code2 } from 'lucide-react';
+import { Home, BookOpen, PenTool, User, ShieldCheck, Code2, Search } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import QuickSearchModal from './QuickSearchModal';
 import { useAuth } from '../context/AuthContext';
 
 export default function Navbar() {
   const { isAdmin } = useAuth();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      const target = e.target;
+      const isTyping =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      } else if (!isTyping && e.key === '/') {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const navLinks = [
     { label: 'Beranda', shortLabel: 'Beranda', to: '/', icon: Home },
@@ -66,8 +91,21 @@ export default function Navbar() {
             })}
           </nav>
 
-          {/* Right Actions: Theme Toggle & Admin Badge */}
+          {/* Right Actions: Quick Search, Admin Badge & Theme Toggle */}
           <div className="flex items-center gap-2 pr-0.5">
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Cari cepat (Ctrl+K)"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/60 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+              title="Pencarian cepat (Ctrl+K atau /)"
+            >
+              <Search size={13} aria-hidden="true" />
+              <span className="hidden lg:inline">Cari</span>
+              <kbd className="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono rounded bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 text-zinc-500 dark:text-zinc-400">
+                Ctrl K
+              </kbd>
+            </button>
             {isAdmin && (
               <Link
                 to="/admin"
@@ -107,6 +145,14 @@ export default function Navbar() {
         </Link>
 
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Cari cepat"
+            className="flex items-center justify-center min-w-[44px] min-h-[44px] rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <Search size={18} aria-hidden="true" />
+          </button>
           {isAdmin && (
             <Link
               to="/admin"
@@ -153,6 +199,8 @@ export default function Navbar() {
           );
         })}
       </nav>
+
+      <QuickSearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }
