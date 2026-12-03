@@ -78,7 +78,11 @@ export default function InteractionBar({ type, contentId }) {
 
       if (action === 'like') {
         setLiked(res.active);
-        if (typeof res.likesCount === 'number') setLikesCount(res.likesCount);
+        if (typeof res.likesCount === 'number') {
+          setLikesCount(res.likesCount);
+        } else {
+          setLikesCount((prev) => Math.max(0, prev + (res.active ? 1 : -1)));
+        }
         showToast(res.active ? 'Ditambahkan ke daftar suka.' : 'Batal menyukai.', 'like');
       } else {
         setSaved(res.active);
@@ -88,6 +92,9 @@ export default function InteractionBar({ type, contentId }) {
     } catch (err) {
       if (err?.code === 'auth/popup-closed-by-user' || err?.code === 'auth/cancelled-popup-request') {
         setFeedback('Login Google dibatalkan.');
+      } else if (err?.code === 'permission-denied') {
+        setFeedback('Izin Firestore belum dibuka untuk akun pengunjung.');
+        showToast('Izin Firestore belum dibuka.', 'error');
       } else {
         setFeedback('Gagal menyimpan ke Firebase. Coba lagi nanti.');
         showToast('Gagal menyimpan ke Firebase.', 'error');

@@ -684,16 +684,21 @@ export const toggleUserInteraction = async ({ uid, type, contentId, action, curr
   let nextLikesCount;
   if (action === 'like') {
     const statRef = doc(db, 'content_stats', `${type}_${contentId}`);
-    await setDoc(
-      statRef,
-      {
-        likesCount: increment(nextActive ? 1 : -1),
-        updatedAt: serverTimestamp(),
-      },
-      { merge: true }
-    );
-    const updatedSnap = await getDoc(statRef);
-    nextLikesCount = updatedSnap.exists() ? Math.max(0, Number(updatedSnap.data().likesCount || 0)) : 0;
+    try {
+      await setDoc(
+        statRef,
+        {
+          likesCount: increment(nextActive ? 1 : -1),
+          updatedAt: serverTimestamp(),
+        },
+        { merge: true }
+      );
+      const updatedSnap = await getDoc(statRef);
+      nextLikesCount = updatedSnap.exists() ? Math.max(0, Number(updatedSnap.data().likesCount || 0)) : 0;
+    } catch (statErr) {
+      // If Firestore rules restrict content_stats writes to admin, keep user_interactions saved
+      console.warn('content_stats update skipped:', statErr?.code || statErr);
+    }
   }
 
   return { active: nextActive, likesCount: nextLikesCount };
