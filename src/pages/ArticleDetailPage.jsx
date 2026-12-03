@@ -5,6 +5,7 @@ import { fetchArticleByShortId, fetchArticles } from '../services/firebase';
 import { defaultArticles, defaultProfile } from '../data/defaultData';
 import { useAuth } from '../context/AuthContext';
 import { usePageSEO } from '../hooks/usePageSEO';
+import InteractionBar from '../components/InteractionBar';
 
 export default function ArticleDetailPage() {
   const { id } = useParams();
@@ -224,6 +225,9 @@ export default function ArticleDetailPage() {
           className="ProseMirror max-w-[72ch] text-zinc-800 dark:text-zinc-200 text-base leading-relaxed pt-6 border-t border-zinc-200 dark:border-zinc-800"
           dangerouslySetInnerHTML={{ __html: article.content || '<p>Konten belum tersedia.</p>' }}
         />
+
+        {/* Google-auth Like & Save Bar */}
+        <InteractionBar type="article" contentId={article.id} />
 
         {/* Author Profile Footer Card */}
         <div className="mt-12 p-6 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 flex flex-col sm:flex-row items-center sm:items-start gap-4">

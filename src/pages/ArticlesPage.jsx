@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Clock } from 'lucide-react';
-import { fetchArticles } from '../services/firebase';
+import { Search, Clock, Bookmark } from 'lucide-react';
+import { fetchArticles, fetchUserInteractions } from '../services/firebase';
+import { useAuth } from '../context/AuthContext';
 import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function ArticlesPage() {
@@ -11,7 +12,9 @@ export default function ArticlesPage() {
     url: 'https://www.hiras.my.id/artikel',
   });
 
+  const { currentUser } = useAuth();
   const [articles, setArticles] = useState([]);
+  const [savedIds, setSavedIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [selectedTag, setSelectedTag] = useState('Semua');
@@ -32,15 +35,29 @@ export default function ArticlesPage() {
     loadArticles();
   }, []);
 
+  useEffect(() => {
+    if (!currentUser?.uid) {
+      setSavedIds([]);
+      return;
+    }
+    fetchUserInteractions(currentUser.uid).then((data) => {
+      setSavedIds(Array.isArray(data.savedArticles) ? data.savedArticles : []);
+    });
+  }, [currentUser?.uid]);
+
   // Filter only published articles for public view
   const publishedArticles = articles.filter((a) => a.status === 'terbit');
 
   // Extract all unique tags
-  const allTags = ['Semua', ...new Set(
-    publishedArticles.flatMap((a) =>
-      Array.isArray(a.tags) ? a.tags : (a.tags || '').split(',').map((t) => t.trim()).filter(Boolean)
-    )
-  )];
+  const allTags = [
+    'Semua',
+    ...(savedIds.length > 0 ? ['Disimpan'] : []),
+    ...new Set(
+      publishedArticles.flatMap((a) =>
+        Array.isArray(a.tags) ? a.tags : (a.tags || '').split(',').map((t) => t.trim()).filter(Boolean)
+      )
+    ),
+  ];
 
   const filteredArticles = publishedArticles.filter((art) => {
     const matchSearch =
@@ -51,7 +68,9 @@ export default function ArticlesPage() {
       ? art.tags
       : (art.tags || '').split(',').map((t) => t.trim()).filter(Boolean);
 
-    const matchTag = selectedTag === 'Semua' || tagsArray.includes(selectedTag);
+    const matchTag =
+      selectedTag === 'Semua' ||
+      (selectedTag === 'Disimpan' ? savedIds.includes(art.id) : tagsArray.includes(selectedTag));
 
     return matchSearch && matchTag;
   });
@@ -150,6 +169,12 @@ export default function ArticlesPage() {
                       <span className="text-orange-700 dark:text-orange-400 font-sans font-medium">
                         {tagsArray[0] || 'Teknologi'}
                       </span>
+                      {savedIds.includes(art.id) && (
+                        <span className="inline-flex items-center gap-1 ml-auto px-2 py-0.5 rounded bg-orange-50 dark:bg-orange-950/60 text-orange-800 dark:text-orange-300 border border-orange-200/70 dark:border-orange-900 font-sans">
+                          <Bookmark size={11} className="fill-current" aria-hidden="true" />
+                          <span>Disimpan</span>
+                        </span>
+                      )}
                     </div>
 
                     <h2 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100 leading-snug">

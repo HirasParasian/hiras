@@ -10,6 +10,9 @@ import {
   ArrowUpRight,
   Briefcase,
   GraduationCap,
+  MessageSquare,
+  Send,
+  Trash2,
 } from 'lucide-react';
 import {
   Github,
@@ -21,7 +24,14 @@ import {
   Roblox,
 } from '../components/Icons';
 import { bioProfile, bioLinkGroups } from '../data/linksData';
-import { fetchBioProfile, fetchProfileExtended } from '../services/firebase';
+import {
+  fetchBioProfile,
+  fetchProfileExtended,
+  fetchGuestbookNotes,
+  addGuestbookNote,
+  deleteGuestbookNote,
+} from '../services/firebase';
+import { useAuth } from '../context/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
 import { usePageSEO } from '../hooks/usePageSEO';
 
@@ -323,6 +333,166 @@ export default function BioLinksPage() {
           </div>
         </div>
       )}
+
+      {/* Guestbook / Sticky Notes Section */}
+      <GuestbookSection />
     </div>
+  );
+}
+
+function GuestbookSection() {
+  const { currentUser, isAdmin, loginGoogle } = useAuth();
+  const [notes, setNotes] = useState([]);
+  const [nameInput, setNameInput] = useState('');
+  const [messageInput, setMessageInput] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState('');
+
+  useEffect(() => {
+    fetchGuestbookNotes(18).then((list) => setNotes(list));
+  }, []);
+
+  useEffect(() => {
+    if (currentUser?.displayName && !nameInput) {
+      setNameInput(currentUser.displayName);
+    }
+  }, [currentUser?.displayName, nameInput]);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setErrorMsg('');
+    const senderName = (currentUser?.displayName || nameInput).trim();
+    const cleanMessage = messageInput.trim();
+
+    if (!senderName || !cleanMessage) {
+      setErrorMsg('Nama dan pesan singkat wajib diisi.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const saved = await addGuestbookNote({
+        name: senderName,
+        message: cleanMessage,
+        uid: currentUser?.uid || '',
+        photoURL: currentUser?.photoURL || '',
+      });
+      setNotes((prev) => [saved, ...prev]);
+      setMessageInput('');
+    } catch {
+      setErrorMsg('Gagal mengirim catatan. Coba lagi nanti.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    try {
+      await deleteGuestbookNote(id);
+      setNotes((prev) => prev.filter((n) => n.id !== id));
+    } catch {
+      setErrorMsg('Gagal menghapus catatan.');
+    }
+  };
+
+  return (
+    <section className="space-y-4 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-sm font-bold text-zinc-800 dark:text-zinc-200">
+          <MessageSquare size={16} className="text-orange-700 dark:text-orange-400" aria-hidden="true" />
+          Buku Tamu
+        </h2>
+        <span className="text-[11px] font-mono text-zinc-500 dark:text-zinc-400">
+          {notes.length} catatan
+        </span>
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 space-y-3"
+      >
+        <div className="flex flex-col sm:flex-row gap-2">
+          <input
+            type="text"
+            maxLength={40}
+            value={currentUser?.displayName || nameInput}
+            onChange={(e) => setNameInput(e.target.value)}
+            disabled={Boolean(currentUser?.displayName)}
+            placeholder="Nama kamu"
+            className="sm:w-44 px-3 py-2 rounded-lg text-xs border border-zinc-200 dark:border-zinc-800 bg-[#f9f8f6] dark:bg-zinc-950/60 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-orange-700 disabled:opacity-75"
+          />
+          <input
+            type="text"
+            maxLength={220}
+            value={messageInput}
+            onChange={(e) => setMessageInput(e.target.value)}
+            placeholder="Tinggalkan catatan singkat atau sapaan..."
+            className="flex-1 px-3 py-2 rounded-lg text-xs border border-zinc-200 dark:border-zinc-800 bg-[#f9f8f6] dark:bg-zinc-950/60 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-orange-700"
+          />
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          {!currentUser ? (
+            <button
+              type="button"
+              onClick={loginGoogle}
+              className="text-[11px] font-medium text-orange-700 dark:text-orange-400 hover:underline cursor-pointer"
+            >
+              Atau masuk dengan Google
+            </button>
+          ) : (
+            <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
+              Masuk sebagai {currentUser.displayName || currentUser.email}
+            </span>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex items-center gap-1.5 px-3.5 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg text-xs font-medium bg-orange-700 hover:bg-orange-800 text-white transition-colors cursor-pointer disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+          >
+            <Send size={13} aria-hidden="true" />
+            <span>{submitting ? 'Mengirim...' : 'Tempel Catatan'}</span>
+          </button>
+        </div>
+
+        {errorMsg && (
+          <p className="text-xs text-rose-700 dark:text-rose-400">{errorMsg}</p>
+        )}
+      </form>
+
+      {notes.length > 0 && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {notes.map((note) => {
+            const canDelete = isAdmin || (currentUser?.uid && note.uid === currentUser.uid);
+            return (
+              <div
+                key={note.id}
+                className="p-3.5 rounded-xl bg-white dark:bg-zinc-900/70 border border-zinc-200 dark:border-zinc-800 space-y-2 flex flex-col justify-between"
+              >
+                <p className="text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed break-words">
+                  "{note.message}"
+                </p>
+                <div className="flex items-center justify-between gap-2 pt-1 border-t border-zinc-100 dark:border-zinc-800/80">
+                  <span className="text-[11px] font-mono text-orange-700 dark:text-orange-400 truncate">
+                    {note.name}
+                  </span>
+                  {canDelete && (
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(note.id)}
+                      aria-label="Hapus catatan"
+                      className="p-1 text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                    >
+                      <Trash2 size={12} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 }

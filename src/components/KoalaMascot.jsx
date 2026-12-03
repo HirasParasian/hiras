@@ -1,21 +1,50 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
 const GREETINGS = [
-  'Halo! Selamat datang.',
   'Lagi baca apa hari ini?',
   'Catatan baru selalu seru.',
   'Ngopi dulu sambil baca.',
+  'Ada ide menarik buat ditulis?',
 ];
+
+const EASTER_EGG_NOTES = [
+  'Easter egg! Koala lagi nyatet ide rahasia.',
+  'Fun fact: Koala di sini pakai kacamata pas mode malam.',
+  'Terima kasih sudah mampir ke catatan kecil ini.',
+];
+
+function getTimeBasedGreeting() {
+  const hour = new Date().getHours();
+  if (hour >= 4 && hour <= 10) return 'Selamat pagi! Yuk mulai baca.';
+  if (hour >= 11 && hour <= 14) return 'Selamat siang! Semangat beraktivitas.';
+  if (hour >= 15 && hour <= 17) return 'Sore santai, pas buat baca catatan.';
+  if (hour >= 18 && hour <= 22) return 'Selamat malam! Nyaman buat baca.';
+  return 'Masih begadang ngoding atau baca nih?';
+}
 
 export default function KoalaMascot() {
   const { isDark } = useTheme();
-  const [greetingIdx, setGreetingIdx] = useState(0);
+  const [clickCount, setClickCount] = useState(0);
   const [isWaving, setIsWaving] = useState(false);
+
+  const timeGreeting = useMemo(() => getTimeBasedGreeting(), []);
+  const easterEggActive = clickCount > 0 && clickCount % 5 === 0;
+
+  const bubbleText = useMemo(() => {
+    if (clickCount === 0) {
+      return isDark ? `${timeGreeting}` : timeGreeting;
+    }
+    if (easterEggActive) {
+      const eggIdx = Math.floor(clickCount / 5 - 1) % EASTER_EGG_NOTES.length;
+      return EASTER_EGG_NOTES[eggIdx];
+    }
+    return GREETINGS[(clickCount - 1) % GREETINGS.length];
+  }, [clickCount, easterEggActive, isDark, timeGreeting]);
 
   const handleInteract = () => {
     setIsWaving(true);
-    setGreetingIdx((prev) => (prev + 1) % GREETINGS.length);
+    setClickCount((prev) => prev + 1);
     setTimeout(() => setIsWaving(false), 900);
   };
 
@@ -24,9 +53,13 @@ export default function KoalaMascot() {
       {/* Subtle speech bubble */}
       <div
         aria-live="polite"
-        className="mb-2 px-3 py-1.5 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-xs font-medium text-zinc-700 dark:text-zinc-300 shadow-[0_2px_8px_rgba(24,24,27,0.05)] transition-opacity duration-200"
+        className={`mb-2 px-3 py-1.5 rounded-xl border text-xs font-medium shadow-[0_2px_8px_rgba(24,24,27,0.05)] transition-colors duration-200 max-w-[230px] text-center ${
+          easterEggActive
+            ? 'bg-orange-50 dark:bg-orange-950/80 border-orange-300 dark:border-orange-800 text-orange-800 dark:text-orange-200'
+            : 'bg-white dark:bg-zinc-900 border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300'
+        }`}
       >
-        {isDark && greetingIdx === 0 ? 'Mode malam aktif. Nyaman buat baca.' : GREETINGS[greetingIdx]}
+        {bubbleText}
       </div>
 
       {/* Interactive Koala Button */}

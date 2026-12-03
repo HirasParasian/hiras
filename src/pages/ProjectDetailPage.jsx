@@ -4,6 +4,7 @@ import { ArrowLeft, Globe, Share2, Check, Code2, Loader2, ChevronRight } from 'l
 import { Github } from '../components/Icons';
 import { fetchProjectById, fetchProjects } from '../services/firebase';
 import { usePageSEO } from '../hooks/usePageSEO';
+import InteractionBar from '../components/InteractionBar';
 
 const STATUS_LABELS = {
   selesai: 'Selesai',
@@ -299,6 +300,9 @@ export default function ProjectDetailPage() {
             </div>
           </section>
         )}
+
+        {/* Google-auth Like & Save Bar */}
+        <InteractionBar type="project" contentId={project.id} />
 
         {/* Next / Other Project Navigation */}
         {nextProject && (

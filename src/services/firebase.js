@@ -22,6 +22,10 @@ import {
   query,
   where,
   orderBy,
+  limit,
+  arrayUnion,
+  arrayRemove,
+  increment,
   serverTimestamp,
   writeBatch,
 } from 'firebase/firestore';
@@ -611,5 +615,131 @@ export const deleteConcertEvent = async (id) => {
   if (!db) throw new Error('Firestore belum aktif.');
   if (String(id).startsWith('local-')) return id;
   await deleteDoc(doc(db, 'concert_events', id));
+  return id;
+};
+
+// ==========================================
+// USER INTERACTIONS (LIKES & SAVES)
+// ==========================================
+const EMPTY_INTERACTIONS = {
+  likedArticles: [],
+  savedArticles: [],
+  likedProjects: [],
+  savedProjects: [],
+};
+
+export const fetchUserInteractions = async (uid) => {
+  if (!db || !uid) return EMPTY_INTERACTIONS;
+  try {
+    const snap = await getDoc(doc(db, 'user_interactions', uid));
+    if (snap.exists()) {
+      return { ...EMPTY_INTERACTIONS, ...snap.data() };
+    }
+    return EMPTY_INTERACTIONS;
+  } catch (err) {
+    console.warn('fetchUserInteractions error:', err);
+    return EMPTY_INTERACTIONS;
+  }
+};
+
+export const fetchContentLikesCount = async (type, contentId) => {
+  if (!db || !type || !contentId) return 0;
+  try {
+    const snap = await getDoc(doc(db, 'content_stats', `${type}_${contentId}`));
+    if (snap.exists()) {
+      return Math.max(0, Number(snap.data().likesCount || 0));
+    }
+    return 0;
+  } catch (err) {
+    console.warn('fetchContentLikesCount error:', err);
+    return 0;
+  }
+};
+
+export const toggleUserInteraction = async ({ uid, type, contentId, action, currentlyActive }) => {
+  if (!db || !uid || !type || !contentId) {
+    throw new Error('Autentikasi diperlukan untuk menyimpan interaksi.');
+  }
+
+  const fieldMap = {
+    article_like: 'likedArticles',
+    article_save: 'savedArticles',
+    project_like: 'likedProjects',
+    project_save: 'savedProjects',
+  };
+  const field = fieldMap[`${type}_${action}`];
+  if (!field) throw new Error('Tipe interaksi tidak valid.');
+
+  const nextActive = !currentlyActive;
+  const userRef = doc(db, 'user_interactions', uid);
+  await setDoc(
+    userRef,
+    {
+      [field]: nextActive ? arrayUnion(contentId) : arrayRemove(contentId),
+      updatedAt: serverTimestamp(),
+    },
+    { merge: true }
+  );
+
+  let nextLikesCount;
+  if (action === 'like') {
+    const statRef = doc(db, 'content_stats', `${type}_${contentId}`);
+    await setDoc(
+      statRef,
+      {
+        likesCount: increment(nextActive ? 1 : -1),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
+    const updatedSnap = await getDoc(statRef);
+    nextLikesCount = updatedSnap.exists() ? Math.max(0, Number(updatedSnap.data().likesCount || 0)) : 0;
+  }
+
+  return { active: nextActive, likesCount: nextLikesCount };
+};
+
+// ==========================================
+// GUESTBOOK / STICKY NOTES
+// ==========================================
+export const fetchGuestbookNotes = async (maxItems = 24) => {
+  if (!db) return [];
+  try {
+    const q = query(
+      collection(db, 'guestbook'),
+      orderBy('createdAt', 'desc'),
+      limit(maxItems)
+    );
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+  } catch (err) {
+    console.warn('fetchGuestbookNotes error:', err);
+    return [];
+  }
+};
+
+export const addGuestbookNote = async ({ name, message, uid = '', photoURL = '' }) => {
+  if (!db) throw new Error('Firestore belum aktif.');
+  const cleanName = String(name || '').trim().slice(0, 40);
+  const cleanMessage = String(message || '').trim().slice(0, 220);
+  if (!cleanName || !cleanMessage) {
+    throw new Error('Nama dan pesan wajib diisi.');
+  }
+
+  const payload = {
+    name: cleanName,
+    message: cleanMessage,
+    uid: uid || '',
+    photoURL: photoURL || '',
+    createdAt: serverTimestamp(),
+  };
+
+  const ref = await addDoc(collection(db, 'guestbook'), payload);
+  return { id: ref.id, ...payload, createdAt: new Date() };
+};
+
+export const deleteGuestbookNote = async (id) => {
+  if (!db) throw new Error('Firestore belum aktif.');
+  await deleteDoc(doc(db, 'guestbook', id));
   return id;
 };
