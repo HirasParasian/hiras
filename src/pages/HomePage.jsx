@@ -3,10 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   BookOpen,
   PenTool,
-  ArrowRight,
-  Sparkles,
   Bookmark,
-  ChevronRight,
   MapPin,
   Globe,
 } from 'lucide-react';
@@ -16,12 +13,6 @@ import { getDynamicStats } from '../utils/stats';
 import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function HomePage() {
-  usePageSEO({
-    title: 'Personal Web & Catatan',
-    description: 'Website pribadi Hiras Parasian: catatan buku bacaan, artikel, portofolio project.',
-    url: 'https://www.hiras.my.id/',
-  });
-
   usePageSEO({
     title: 'Personal Web & Catatan',
     description: 'Website pribadi Hiras Parasian: catatan buku bacaan, artikel rekayasa perangkat lunak, portofolio proyek, dan arsip fancam konser.',
@@ -85,107 +76,104 @@ export default function HomePage() {
   });
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-16 space-y-16">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-16 space-y-14 sm:space-y-20">
       {/* Hero Introduction */}
       <section className="space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-900">
-          <Sparkles size={13} />
-          <span>{profile.statusBadge || profile.status || defaultProfile.statusBadge}</span>
-        </div>
-
         <div className="space-y-4">
+          <p className="text-xs font-mono text-slate-600 dark:text-slate-400">
+            {profile.statusBadge || profile.status || defaultProfile.statusBadge}
+          </p>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-slate-100 leading-tight">
-            Halo, Saya <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-500">{profile.name || defaultProfile.name}</span>.
+            Halo, Saya{' '}
+            <span className="text-blue-700 dark:text-blue-400">
+              {profile.name || defaultProfile.name}
+            </span>
+            .
           </h1>
-          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 font-normal max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-xl text-slate-700 dark:text-slate-300 font-normal max-w-2xl leading-relaxed">
             {profile.bio || defaultProfile.bio}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <Link
             to="/list-book"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-colors shadow-xs"
+            className="flex items-center gap-2 px-4 min-h-[44px] rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-950"
           >
-            <BookOpen size={16} />
+            <BookOpen size={16} aria-hidden="true" />
             <span>Lihat Rak Buku</span>
           </Link>
 
           <Link
             to="/artikel"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-sm transition-colors"
+            className="flex items-center gap-2 px-4 min-h-[44px] rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-medium text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
-            <PenTool size={16} />
+            <PenTool size={16} aria-hidden="true" />
             <span>Baca Artikel</span>
           </Link>
 
           <Link
             to="/me"
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 text-sm font-medium transition-colors"
+            className="flex items-center px-3 min-h-[44px] rounded-xl text-slate-700 dark:text-slate-300 hover:text-blue-700 dark:hover:text-blue-400 text-sm font-medium underline-offset-4 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
-            <span>Tentang & Kontak</span>
-            <ChevronRight size={15} />
+            Tentang &amp; Kontak
           </Link>
         </div>
 
-        {/* Quick Stats Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-slate-200 dark:border-slate-800">
+        {/* Typographic Stats Strip */}
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-6 pt-6 border-t border-slate-200 dark:border-slate-800">
           {dynamicStats.map((stat, idx) => (
-            <div
-              key={idx}
-              className="p-3.5 rounded-xl bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800/80"
-            >
-              <span className="block text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono">
+            <div key={idx} className="space-y-0.5">
+              <dd className="text-2xl font-bold text-slate-900 dark:text-slate-100 font-mono tabular-nums">
                 {stat.value}
-              </span>
-              <span className="text-xs text-slate-500 dark:text-slate-400">{stat.label}</span>
+              </dd>
+              <dt className="text-xs text-slate-600 dark:text-slate-400">{stat.label}</dt>
             </div>
           ))}
-        </div>
+        </dl>
       </section>
 
       {/* Currently Reading Highlight */}
       {currentlyReading.length > 0 && (
-        <section className="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-blue-50/50 via-slate-50/50 to-indigo-50/50 dark:from-blue-950/20 dark:via-slate-900/40 dark:to-indigo-950/20 border border-blue-200/60 dark:border-blue-900/40">
-          <div className="flex items-center justify-between mb-4">
+        <section className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+          <div className="flex items-center justify-between gap-4 mb-4">
             <div className="flex items-center gap-2">
-              <Bookmark size={16} className="text-blue-500" />
-              <h2 className="text-sm font-bold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+              <Bookmark size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+              <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                 Sedang Aktif Dibaca
               </h2>
             </div>
             <Link
               to="/list-book"
-              className="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1"
+              className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
             >
-              <span>Semua Buku</span>
-              <ArrowRight size={13} />
+              Semua Buku
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {currentlyReading.map((book) => (
               <div
                 key={book.id}
-                className="flex items-start gap-3.5 p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs"
+                className="flex items-start gap-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200/80 dark:border-slate-800"
               >
-                <div className="w-14 h-20 rounded-md bg-slate-100 dark:bg-slate-800 overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700">
+                <div className="w-14 h-20 rounded-md bg-slate-200 dark:bg-slate-800 overflow-hidden shrink-0 border border-slate-200 dark:border-slate-700">
                   <img
                     src={book.cover}
                     alt={book.title}
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">
+                <div className="space-y-1 min-w-0">
+                  <span className="inline-block text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border border-blue-200/70 dark:border-blue-900">
                     {book.genre}
                   </span>
                   <h3 className="font-semibold text-sm text-slate-900 dark:text-slate-100 leading-snug">
                     {book.title}
                   </h3>
-                  <p className="text-xs text-slate-500">{book.author}</p>
+                  <p className="text-xs text-slate-600 dark:text-slate-400">{book.author}</p>
                   {book.notes && (
-                    <p className="text-[11px] text-slate-600 dark:text-slate-400 italic line-clamp-2 pt-1">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 italic line-clamp-2 pt-1">
                       "{book.notes}"
                     </p>
                   )}
@@ -196,36 +184,52 @@ export default function HomePage() {
         </section>
       )}
 
-      {/* Recent Published Articles */}
+      {/* Recent Published Articles (Editorial List) */}
       <section className="space-y-5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
-              Artikel
+              Artikel Terbaru
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
               Tulisan yang saya publikasikan.
             </p>
           </div>
 
           <Link
             to="/artikel"
-            className="flex items-center gap-1 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-xs sm:text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
           >
-            <span>Semua Artikel</span>
-            <ArrowRight size={14} />
+            Semua Artikel
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {publishedArticles.map((art) => (
+        <div className="divide-y divide-slate-200 dark:divide-slate-800 border-b border-slate-200 dark:border-slate-800">
+          {publishedArticles.slice(0, 4).map((art) => (
             <Link
               key={art.id}
               to={`/artikel/${art.shortId || art.id}`}
-              className="flex flex-col p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 hover:border-blue-500 dark:hover:border-blue-500 transition-all hover:-translate-y-1 shadow-xs"
+              className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 hover:bg-slate-100/60 dark:hover:bg-slate-900/50 -mx-2 px-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
+              <div className="space-y-1 min-w-0 flex-1">
+                <div className="flex items-center gap-2 text-xs font-mono text-slate-600 dark:text-slate-400">
+                  <span>{art.readTime || '3 menit'}</span>
+                  <span aria-hidden="true">/</span>
+                  <span className="text-blue-700 dark:text-blue-400 font-sans font-medium">
+                    {Array.isArray(art.tags) ? art.tags[0] : 'Teknologi'}
+                  </span>
+                </div>
+                <h3 className="font-bold text-base text-slate-900 dark:text-slate-100 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                  {art.title}
+                </h3>
+                {art.summary && (
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 max-w-2xl">
+                    {art.summary}
+                  </p>
+                )}
+              </div>
               {art.coverImage && (
-                <div className="aspect-video w-full rounded-xl overflow-hidden mb-3 bg-slate-100 dark:bg-slate-800">
+                <div className="w-full sm:w-28 aspect-video rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 shrink-0 border border-slate-200 dark:border-slate-800">
                   <img
                     src={art.coverImage}
                     alt={art.title}
@@ -234,81 +238,66 @@ export default function HomePage() {
                   />
                 </div>
               )}
-              <div className="flex items-center gap-2 text-[11px] text-slate-400 mb-1.5 font-mono">
-                <span>{art.readTime || '3 menit'}</span>
-                <span>•</span>
-                <span className="text-blue-500 font-sans">
-                  {Array.isArray(art.tags) ? art.tags[0] : 'Teknologi'}
-                </span>
-              </div>
-              <h3 className="font-bold text-sm text-slate-900 dark:text-slate-100 line-clamp-2 mb-1.5 leading-snug">
-                {art.title}
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 mt-auto">
-                {art.summary}
-              </p>
             </Link>
           ))}
         </div>
       </section>
 
-
       {/* Featured Book Shelf Grid Preview */}
       <section className="space-y-5">
-        <div className="flex items-center justify-between">
+        <div className="flex items-end justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100">
               Koleksi Buku Bacaan
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-0.5">
               Buku cetak fisik dan buku online yang sedang dan telah saya baca.
             </p>
           </div>
 
           <Link
             to="/list-book"
-            className="flex items-center gap-1 text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400 hover:underline"
+            className="text-xs sm:text-sm font-medium text-blue-700 dark:text-blue-400 hover:underline shrink-0 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
           >
-            <span>Buka Rak Lengkap</span>
-            <ArrowRight size={14} />
+            Buka Rak Lengkap
           </Link>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {recentBooks.map((book) => (
             <Link
               key={book.id}
               to="/list-book"
-              className="group flex flex-col p-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 hover:border-blue-500 dark:hover:border-blue-500 transition-all hover:-translate-y-1 shadow-xs"
+              className="group flex flex-col p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-600 dark:hover:border-blue-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
             >
-              <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-800 mb-2.5 relative">
+              <div className="aspect-[3/4] w-full rounded-lg overflow-hidden bg-slate-100 dark:bg-slate-800 mb-2.5 relative">
                 <img
                   src={book.cover}
                   alt={book.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover"
                   loading="lazy"
                 />
-                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[10px] font-medium bg-black/70 text-white backdrop-blur-xs">
+                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-950/85 text-white">
                   {book.status}
                 </span>
-                <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[9px] font-mono uppercase tracking-wider bg-black/75 text-slate-200 backdrop-blur-xs flex items-center gap-1">
+                <span className="absolute bottom-2 left-2 px-1.5 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-slate-950/85 text-slate-100 flex items-center gap-1">
                   {book.format === 'fisik' ? (
                     <>
-                      <MapPin size={9} className="text-emerald-400" />
+                      <MapPin size={10} className="text-emerald-400" aria-hidden="true" />
                       <span>Fisik</span>
                     </>
                   ) : (
                     <>
-                      <Globe size={9} className="text-blue-400" />
+                      <Globe size={10} className="text-blue-400" aria-hidden="true" />
                       <span>Online</span>
                     </>
                   )}
                 </span>
               </div>
-              <h3 className="font-semibold text-xs text-slate-900 dark:text-slate-100 line-clamp-1 group-hover:text-blue-500 transition-colors">
+              <h3 className="font-semibold text-xs sm:text-sm text-slate-900 dark:text-slate-100 line-clamp-1 group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors">
                 {book.title}
               </h3>
-              <p className="text-[11px] text-slate-500 line-clamp-1">{book.author}</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-1 mt-0.5">{book.author}</p>
             </Link>
           ))}
         </div>

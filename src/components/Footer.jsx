@@ -10,25 +10,25 @@ export default function Footer() {
   return (
     <footer className="w-full border-t border-slate-200/80 dark:border-slate-800/80 py-8 mt-auto text-xs text-slate-500 dark:text-slate-400 transition-colors">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
-          <span>&copy; {new Date().getFullYear()} Hiras Parasian.</span>
-          <span className="hidden sm:inline">•</span>
-          <div className="flex items-center gap-3">
-            <Link to="/" className="hover:text-blue-500 transition-colors">Beranda</Link>
-            <Link to="/list-book" className="hover:text-blue-500 transition-colors">Daftar Buku</Link>
-            <Link to="/artikel" className="hover:text-blue-500 transition-colors">Artikel</Link>
-            <Link to="/me" className="hover:text-blue-500 transition-colors">Kontak</Link>
+        <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-center sm:text-left">
+          <span className="text-slate-600 dark:text-slate-400">&copy; {new Date().getFullYear()} Hiras Parasian.</span>
+          <span className="hidden sm:inline text-slate-300 dark:text-slate-700" aria-hidden="true">/</span>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link to="/" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">Beranda</Link>
+            <Link to="/list-book" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">Daftar Buku</Link>
+            <Link to="/artikel" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">Artikel</Link>
+            <Link to="/me" className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded">Kontak</Link>
           </div>
         </div>
 
         <button
           type="button"
           onClick={scrollToTop}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-3 min-h-[44px] sm:min-h-0 sm:py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           title="Kembali ke atas"
         >
           <span>Ke Atas</span>
-          <ArrowUp size={12} />
+          <ArrowUp size={13} aria-hidden="true" />
         </button>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { Home, BookOpen, PenTool, User, ShieldCheck, Code2, Film } from 'lucide-react';
+import { Home, BookOpen, PenTool, User, ShieldCheck, Code2 } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useAuth } from '../context/AuthContext';
 
@@ -12,23 +12,20 @@ export default function Navbar() {
     { label: 'Artikel', shortLabel: 'Artikel', to: '/artikel', icon: PenTool },
     { label: 'Proyek', shortLabel: 'Proyek', to: '/proyek', icon: Code2 },
     { label: 'Daftar Buku', shortLabel: 'Buku', to: '/list-book', icon: BookOpen },
-    //{ label: 'Fancam', shortLabel: 'Konser', to: '/fancam-concert', icon: Film },
     { label: 'Tentang & Kontak', shortLabel: 'Profil', to: '/me', icon: User },
   ];
 
   return (
     <>
-      {/* ========================================================= */}
-      {/* 1. DESKTOP / TABLET: FLOATING PILL NAVBAR (md:flex)      */}
-      {/* ========================================================= */}
-      <header className="hidden md:block sticky top-4 z-40 w-full px-4 sm:px-6 pointer-events-none transition-all duration-300">
-        <div className="max-w-5xl mx-auto pointer-events-auto flex items-center justify-between px-3.5 py-2 rounded-full backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800/80 shadow-lg shadow-slate-900/5 dark:shadow-black/25 transition-colors">
+      {/* 1. DESKTOP / TABLET: GROUNDED TOP BAR */}
+      <header className="hidden md:block sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 transition-colors">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           {/* Brand Logo & Name */}
           <Link
             to="/"
-            className="flex items-center gap-2.5 font-bold tracking-tight hover:opacity-90 transition-opacity pl-1.5 pr-3 py-1 group"
+            className="flex items-center gap-2.5 font-bold tracking-tight hover:opacity-85 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg px-1 py-1"
           >
-            <div className="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center overflow-hidden p-0.5 shadow-xs group-hover:scale-105 transition-transform">
+            <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden p-1">
               <img
                 src="/icon-h-transparent.png"
                 alt="Hiras Logo"
@@ -37,16 +34,16 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col">
               <span className="text-sm font-bold leading-none text-slate-900 dark:text-slate-100">
-                Hiras
+                Hiras Parasian
               </span>
-              <span className="text-[9px] font-mono text-slate-500 dark:text-slate-400 leading-none mt-0.5">
-                engineer
+              <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-none mt-1">
+                software engineer
               </span>
             </div>
           </Link>
 
-          {/* Desktop Center Menu Links (Inner Pill) */}
-          <nav className="flex items-center gap-1 bg-slate-100/70 dark:bg-slate-800/60 p-1 rounded-full border border-slate-200/50 dark:border-slate-700/50">
+          {/* Desktop Center Menu Links */}
+          <nav aria-label="Navigasi utama" className="flex items-center gap-1">
             {navLinks.map((item) => {
               const Icon = item.icon;
               return (
@@ -55,13 +52,14 @@ export default function Navbar() {
                   to={item.to}
                   end={item.to === '/'}
                   className={({ isActive }) =>
-                    `flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${isActive
-                      ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs font-semibold'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                    `flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                      isActive
+                        ? 'bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 font-semibold'
+                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100/70 dark:hover:bg-slate-900'
                     }`
                   }
                 >
-                  {Icon && <Icon size={14} />}
+                  {Icon && <Icon size={14} aria-hidden="true" />}
                   <span>{item.label}</span>
                 </NavLink>
               );
@@ -69,14 +67,14 @@ export default function Navbar() {
           </nav>
 
           {/* Right Actions: Theme Toggle & Admin Badge */}
-          <div className="flex items-center gap-2 pr-1">
+          <div className="flex items-center gap-2">
             {isAdmin && (
               <Link
                 to="/admin"
-                className="flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors bg-emerald-50 border-emerald-300 text-emerald-700 dark:bg-emerald-950/50 dark:border-emerald-800 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors bg-emerald-50 border-emerald-300 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
                 title="Panel Admin"
               >
-                <ShieldCheck size={13} />
+                <ShieldCheck size={14} aria-hidden="true" />
                 <span>Admin</span>
               </Link>
             )}
@@ -85,12 +83,13 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* ========================================================= */}
-      {/* 2. MOBILE TOP HEADER (md:hidden)                          */}
-      {/* ========================================================= */}
-      <div className="md:hidden sticky top-0 z-40 w-full backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80 px-4 py-2.5 flex items-center justify-between transition-colors">
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-center overflow-hidden p-0.5 shadow-xs">
+      {/* 2. MOBILE TOP HEADER */}
+      <div className="md:hidden sticky top-0 z-40 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800 px-4 py-2.5 flex items-center justify-between transition-colors">
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-lg"
+        >
+          <div className="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center overflow-hidden p-1">
             <img
               src="/icon-h-transparent.png"
               alt="Hiras Logo"
@@ -101,7 +100,7 @@ export default function Navbar() {
             <span className="text-sm font-bold text-slate-900 dark:text-slate-100 leading-tight">
               Hiras Parasian
             </span>
-            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-tight">
+            <span className="text-[11px] font-mono text-slate-600 dark:text-slate-400 leading-tight">
               software engineer
             </span>
           </div>
@@ -111,10 +110,10 @@ export default function Navbar() {
           {isAdmin && (
             <Link
               to="/admin"
-              className="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 shadow-xs"
+              className="flex items-center gap-1 px-2.5 min-h-[44px] rounded-lg text-xs font-medium bg-emerald-50 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
               title="Panel Admin"
             >
-              <ShieldCheck size={13} />
+              <ShieldCheck size={14} aria-hidden="true" />
               <span>Admin</span>
             </Link>
           )}
@@ -122,10 +121,11 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* ========================================================= */}
-      {/* 3. MOBILE BOTTOM TAB BAR (md:hidden)                      */}
-      {/* ========================================================= */}
-      <nav className="md:hidden fixed bottom-3 inset-x-3 sm:inset-x-6 max-w-md mx-auto z-50 rounded-2xl backdrop-blur-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800/80 shadow-xl shadow-slate-900/10 dark:shadow-black/40 px-2 py-1.5 flex items-center justify-around transition-all">
+      {/* 3. MOBILE DOCKED BOTTOM TAB BAR */}
+      <nav
+        aria-label="Navigasi mobile"
+        className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-sm border-t border-slate-200 dark:border-slate-800 px-2 py-1 flex items-center justify-around"
+      >
         {navLinks.map((item) => {
           const Icon = item.icon;
           return (
@@ -134,28 +134,19 @@ export default function Navbar() {
               to={item.to}
               end={item.to === '/'}
               className={({ isActive }) =>
-                `relative flex flex-col items-center justify-center flex-1 py-1 rounded-xl transition-all duration-200 ${isActive
-                  ? 'text-blue-600 dark:text-blue-400 font-semibold'
-                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+                `flex flex-col items-center justify-center flex-1 min-h-[48px] py-1 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                  isActive
+                    ? 'text-blue-700 dark:text-blue-400 font-semibold'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`
               }
             >
               {({ isActive }) => (
                 <>
-                  <div
-                    className={`p-1.5 rounded-xl transition-all duration-200 ${isActive
-                        ? 'bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 scale-105 shadow-xs'
-                        : 'text-slate-500 dark:text-slate-400'
-                      }`}
-                  >
-                    <Icon size={18} />
-                  </div>
-                  <span className="text-[10px] font-medium tracking-tight mt-0.5 leading-none">
+                  <Icon size={18} aria-hidden="true" className={isActive ? 'stroke-[2.25]' : ''} />
+                  <span className="text-[11px] font-medium tracking-tight mt-1 leading-none">
                     {item.shortLabel || item.label}
                   </span>
-                  {isActive && (
-                    <span className="absolute -top-1 w-1 h-1 rounded-full bg-blue-600 dark:bg-blue-400" />
-                  )}
                 </>
               )}
             </NavLink>
