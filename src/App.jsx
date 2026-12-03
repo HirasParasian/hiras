@@ -15,6 +15,7 @@ const ArticleDetailPage = lazy(() => import('./pages/ArticleDetailPage'));
 const BioLinksPage = lazy(() => import('./pages/BioLinksPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage'));
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage'));
 const FancamPage = lazy(() => import('./pages/FancamPage'));
 const ConcertDetailPage = lazy(() => import('./pages/ConcertDetailPage'));
 const ConcertArtistDetailPage = lazy(() => import('./pages/ConcertArtistDetailPage'));
@@ -46,6 +47,7 @@ export default function App() {
                   <Route path="/artikel/:id" element={<ArticleDetailPage />} />
                   <Route path="/me" element={<BioLinksPage />} />
                   <Route path="/proyek" element={<ProjectsPage />} />
+                  <Route path="/proyek/:id" element={<ProjectDetailPage />} />
                   <Route path="/fancam-list" element={<FancamPage />} />
                   <Route path="/fancam-concert/:id" element={<ConcertDetailPage />} />
                   <Route path="/fancam-concert/:id/:artistSlug/:randomCode" element={<ConcertArtistDetailPage />} />

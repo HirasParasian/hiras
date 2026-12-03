@@ -1,8 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Code2, Globe, Loader2 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Code2, Globe, Loader2, ChevronRight } from 'lucide-react';
 import { Github } from '../components/Icons';
 import { fetchProjects } from '../services/firebase';
 import { usePageSEO } from '../hooks/usePageSEO';
+
+function getProjectPath(project) {
+  return `/proyek/${project.slug || project.id}`;
+}
 
 const STATUS_LABELS = {
   selesai: 'Selesai',
@@ -26,6 +31,7 @@ function ProjectCard({ project }) {
   const techList = project.tech
     ? project.tech.split(',').map((t) => t.trim()).filter(Boolean)
     : [];
+  const detailPath = getProjectPath(project);
 
   return (
     <div
@@ -36,12 +42,12 @@ function ProjectCard({ project }) {
       }`}
     >
       {/* Cover Image (16:9) */}
-      <div className="relative w-full aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+      <Link to={detailPath} className="relative block w-full aspect-video bg-zinc-100 dark:bg-zinc-800 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700">
         {project.image ? (
           <img
             src={project.image}
             alt={project.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center">
@@ -62,7 +68,7 @@ function ProjectCard({ project }) {
         >
           {STATUS_LABELS[project.status] || project.status}
         </span>
-      </div>
+      </Link>
 
       {/* Card Body */}
       <div className="flex flex-col flex-1 p-4 gap-3">
@@ -83,9 +89,12 @@ function ProjectCard({ project }) {
         {/* Title & Description */}
         <div className="flex-1 space-y-1.5">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 leading-snug">
+            <Link
+              to={detailPath}
+              className="font-bold text-sm sm:text-base text-zinc-900 dark:text-zinc-100 hover:text-orange-700 dark:hover:text-orange-400 transition-colors leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
+            >
               {project.title}
-            </h3>
+            </Link>
             {project.year && (
               <span className="text-xs text-zinc-600 dark:text-zinc-400 shrink-0 font-mono">
                 {project.year}
@@ -100,8 +109,8 @@ function ProjectCard({ project }) {
         </div>
 
         {/* Links */}
-        {(project.liveUrl || project.githubUrl) && (
-          <div className="flex items-center gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+          <div className="flex items-center gap-2">
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -125,7 +134,15 @@ function ProjectCard({ project }) {
               </a>
             )}
           </div>
-        )}
+
+          <Link
+            to={detailPath}
+            className="inline-flex items-center gap-1 px-2 min-h-[44px] sm:min-h-0 sm:py-1.5 text-xs font-medium text-orange-700 dark:text-orange-400 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+          >
+            <span>Detail</span>
+            <ChevronRight size={13} aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </div>
   );
@@ -236,12 +253,15 @@ export default function ProjectsPage() {
             <div className="space-y-6">
               {featuredLead && (
                 <div className="grid grid-cols-1 md:grid-cols-12 rounded-xl border border-orange-700 dark:border-orange-400 bg-white dark:bg-zinc-900 overflow-hidden">
-                  <div className="md:col-span-6 relative aspect-video md:aspect-auto bg-zinc-100 dark:bg-zinc-800 overflow-hidden">
+                  <Link
+                    to={getProjectPath(featuredLead)}
+                    className="md:col-span-6 relative block aspect-video md:aspect-auto bg-zinc-100 dark:bg-zinc-800 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-orange-700"
+                  >
                     {featuredLead.image ? (
                       <img
                         src={featuredLead.image}
                         alt={featuredLead.title}
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300"
                       />
                     ) : (
                       <div className="w-full h-full min-h-[200px] flex items-center justify-center">
@@ -251,7 +271,7 @@ export default function ProjectsPage() {
                     <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded text-xs font-semibold bg-orange-700 text-white">
                       Proyek Unggulan
                     </span>
-                  </div>
+                  </Link>
 
                   <div className="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4">
                     <div className="space-y-3">
@@ -266,9 +286,12 @@ export default function ProjectsPage() {
                         )}
                       </div>
 
-                      <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
+                      <Link
+                        to={getProjectPath(featuredLead)}
+                        className="block text-xl font-bold text-zinc-900 dark:text-zinc-100 hover:text-orange-700 dark:hover:text-orange-400 transition-colors leading-snug focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700 rounded"
+                      >
                         {featuredLead.title}
-                      </h2>
+                      </Link>
 
                       {featuredLead.description && (
                         <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -285,8 +308,8 @@ export default function ProjectsPage() {
                       )}
                     </div>
 
-                    {(featuredLead.liveUrl || featuredLead.githubUrl) && (
-                      <div className="flex items-center gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-zinc-100 dark:border-zinc-800">
+                      <div className="flex items-center gap-2">
                         {featuredLead.liveUrl && (
                           <a
                             href={featuredLead.liveUrl}
@@ -310,7 +333,15 @@ export default function ProjectsPage() {
                           </a>
                         )}
                       </div>
-                    )}
+
+                      <Link
+                        to={getProjectPath(featuredLead)}
+                        className="inline-flex items-center gap-1 px-2 min-h-[44px] sm:min-h-0 sm:py-2 text-xs font-semibold text-orange-700 dark:text-orange-400 hover:underline rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-700"
+                      >
+                        <span>Baca Detail</span>
+                        <ChevronRight size={14} aria-hidden="true" />
+                      </Link>
+                    </div>
                   </div>
                 </div>
               )}

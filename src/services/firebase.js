@@ -422,6 +422,27 @@ export const fetchProjects = async () => {
   } catch (err) { console.error('fetchProjects error:', err); return []; }
 };
 
+export const fetchProjectById = async (idOrSlug) => {
+  if (!db || !idOrSlug) return null;
+  try {
+    const q = query(collection(db, 'projects'), where('slug', '==', idOrSlug));
+    const snapshot = await getDocs(q);
+    if (!snapshot.empty) {
+      const docSnap = snapshot.docs[0];
+      return { id: docSnap.id, ...docSnap.data() };
+    }
+    const docRef = doc(db, 'projects', idOrSlug);
+    const docSnap = await getDoc(docRef);
+    if (docSnap.exists()) {
+      return { id: docSnap.id, ...docSnap.data() };
+    }
+    return null;
+  } catch (err) {
+    console.error('fetchProjectById error:', err);
+    return null;
+  }
+};
+
 export const saveProject = async (data) => {
   if (!db) throw new Error('Firestore belum aktif.');
   const { id, ...payload } = data;

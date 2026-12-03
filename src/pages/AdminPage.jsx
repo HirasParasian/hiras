@@ -141,7 +141,10 @@ export default function AdminPage() {
   const [isProjectFormOpen, setIsProjectFormOpen] = useState(false);
   const [projectForm, setProjectForm] = useState({
     title: '',
+    slug: '',
+    role: '',
     description: '',
+    content: '',
     tech: '',
     image: '',
     liveUrl: '',
@@ -236,7 +239,10 @@ export default function AdminPage() {
   // ==========================================
   const defaultProjectForm = {
     title: '',
+    slug: '',
+    role: '',
     description: '',
+    content: '',
     tech: '',
     image: '',
     liveUrl: '',
@@ -256,7 +262,10 @@ export default function AdminPage() {
     setEditingProjectId(project.id);
     setProjectForm({
       title: project.title || '',
+      slug: project.slug || '',
+      role: project.role || '',
       description: project.description || '',
+      content: project.content || '',
       tech: project.tech || '',
       image: project.image || '',
       liveUrl: project.liveUrl || '',
@@ -1907,6 +1916,34 @@ export default function AdminPage() {
                   </div>
                 </div>
 
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Slug URL (Opsional)
+                    </label>
+                    <input
+                      type="text"
+                      value={projectForm.slug}
+                      onChange={(e) => setProjectForm({ ...projectForm, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '-') })}
+                      placeholder="contoh: personal-web"
+                      className="w-full px-3.5 py-2 rounded-xl text-sm font-mono border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                      Peran / Role (Opsional)
+                    </label>
+                    <input
+                      type="text"
+                      value={projectForm.role}
+                      onChange={(e) => setProjectForm({ ...projectForm, role: e.target.value })}
+                      placeholder="Contoh: Fullstack Developer"
+                      className="w-full px-3.5 py-2 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                    />
+                  </div>
+                </div>
+
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                     Deskripsi Singkat Proyek
@@ -1917,6 +1954,16 @@ export default function AdminPage() {
                     onChange={(e) => setProjectForm({ ...projectForm, description: e.target.value })}
                     placeholder="Jelaskan tujuan, fitur utama, dan keunggulan dari proyek ini..."
                     className="w-full px-3.5 py-2 rounded-xl text-sm border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 leading-relaxed"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Catatan Teknis / Case Study (Opsional)
+                  </label>
+                  <TiptapEditor
+                    value={projectForm.content}
+                    onChange={(html) => setProjectForm({ ...projectForm, content: html })}
                   />
                 </div>
 
