@@ -1,0 +1,55 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'hirasparasian@gmail.com';
+    }
+
+    // Public portfolio & content collections (admin write only)
+    match /books/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /articles/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /projects/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /concert_events/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Per-user likes & saved items (each Google-signed-in user owns their doc)
+    match /user_interactions/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Public aggregate like counters
+    match /content_stats/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+
+    // Guestbook sticky notes
+    match /guestbook/{docId} {
+      allow read: if true;
+      allow create: if true;
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.uid == request.auth.uid);
+    }
+  }
+}

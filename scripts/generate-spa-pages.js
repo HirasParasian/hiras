@@ -23,6 +23,7 @@ const routes = [
   'list-book',
   'artikel',
   'me',
+  'profil',
   'proyek',
   'fancam-list',
   'admin',

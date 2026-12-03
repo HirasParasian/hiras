@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bookmark, Heart, PenTool, Code2, LogOut, ChevronRight, Loader2, User } from 'lucide-react';
+import { Bookmark, Heart, PenTool, Code2, LogOut, ChevronRight, Loader2, User, Trash2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useToast } from '../context/ToastContext';
 import { defaultArticles } from '../data/defaultData';
-import { fetchArticles, fetchProjects, fetchUserInteractions } from '../services/firebase';
+import { fetchArticles, fetchProjects, fetchUserInteractions, toggleUserInteraction } from '../services/firebase';
 import { usePageSEO } from '../hooks/usePageSEO';
 
 export default function UserProfilePage() {
   const { currentUser, loginGoogle, logout } = useAuth();
+  const { showToast } = useToast();
   const [activeTab, setActiveTab] = useState('saved');
   const [loading, setLoading] = useState(false);
   const [savedArticles, setSavedArticles] = useState([]);
@@ -57,6 +59,35 @@ export default function UserProfilePage() {
       mounted = false;
     };
   }, [currentUser?.uid]);
+
+  const handleRemoveItem = async (e, type, itemId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!currentUser?.uid) return;
+    const action = activeTab === 'saved' ? 'save' : 'like';
+    try {
+      await toggleUserInteraction({
+        uid: currentUser.uid,
+        type,
+        contentId: itemId,
+        action,
+        currentlyActive: true,
+      });
+
+      if (action === 'save') {
+        if (type === 'article') setSavedArticles((prev) => prev.filter((a) => a.id !== itemId));
+        else setSavedProjects((prev) => prev.filter((p) => p.id !== itemId));
+        window.dispatchEvent(new CustomEvent('hiras-interactions-updated'));
+        showToast('Dihapus dari simpanan.', 'save');
+      } else {
+        if (type === 'article') setLikedArticles((prev) => prev.filter((a) => a.id !== itemId));
+        else setLikedProjects((prev) => prev.filter((p) => p.id !== itemId));
+        showToast('Dihapus dari daftar suka.', 'like');
+      }
+    } catch {
+      showToast('Gagal memperbarui daftar.', 'error');
+    }
+  };
 
   if (!currentUser) {
     return (
@@ -191,12 +222,14 @@ export default function UserProfilePage() {
               </h2>
               <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
                 {articlesToShow.map((art) => (
-                  <Link
+                  <div
                     key={art.id}
-                    to={`/artikel/${art.shortId || art.id}`}
                     className="group flex items-center justify-between gap-3 p-4 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <Link
+                      to={`/artikel/${art.shortId || art.id}`}
+                      className="flex items-center gap-3 min-w-0 flex-1"
+                    >
                       <PenTool size={15} className="text-orange-700 dark:text-orange-400 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-orange-700 dark:group-hover:text-orange-400">
@@ -206,9 +239,26 @@ export default function UserProfilePage() {
                           {art.readTime || '3 menit'}
                         </p>
                       </div>
+                    </Link>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => handleRemoveItem(e, 'article', art.id)}
+                        title={activeTab === 'saved' ? 'Hapus dari simpanan' : 'Batal menyukai'}
+                        aria-label={activeTab === 'saved' ? 'Hapus dari simpanan' : 'Batal menyukai'}
+                        className="p-2 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                      </button>
+                      <Link
+                        to={`/artikel/${art.shortId || art.id}`}
+                        aria-label={`Buka ${art.title}`}
+                        className="p-1 text-zinc-400 group-hover:text-orange-700 dark:group-hover:text-orange-400"
+                      >
+                        <ChevronRight size={15} aria-hidden="true" />
+                      </Link>
                     </div>
-                    <ChevronRight size={15} className="text-zinc-400 shrink-0" aria-hidden="true" />
-                  </Link>
+                  </div>
                 ))}
               </div>
             </section>
@@ -221,12 +271,14 @@ export default function UserProfilePage() {
               </h2>
               <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 divide-y divide-zinc-200 dark:divide-zinc-800 overflow-hidden">
                 {projectsToShow.map((prj) => (
-                  <Link
+                  <div
                     key={prj.id}
-                    to={`/proyek/${prj.slug || prj.id}`}
                     className="group flex items-center justify-between gap-3 p-4 hover:bg-zinc-100/70 dark:hover:bg-zinc-800/50 transition-colors"
                   >
-                    <div className="flex items-center gap-3 min-w-0">
+                    <Link
+                      to={`/proyek/${prj.slug || prj.id}`}
+                      className="flex items-center gap-3 min-w-0 flex-1"
+                    >
                       <Code2 size={15} className="text-orange-700 dark:text-orange-400 shrink-0" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate group-hover:text-orange-700 dark:group-hover:text-orange-400">
@@ -236,9 +288,26 @@ export default function UserProfilePage() {
                           {prj.category === 'kerja' ? 'Kerjaan Utama' : 'Proyek Mandiri'}
                         </p>
                       </div>
+                    </Link>
+                    <div className="flex items-center gap-2 shrink-0">
+                      <button
+                        type="button"
+                        onClick={(e) => handleRemoveItem(e, 'project', prj.id)}
+                        title={activeTab === 'saved' ? 'Hapus dari simpanan' : 'Batal menyukai'}
+                        aria-label={activeTab === 'saved' ? 'Hapus dari simpanan' : 'Batal menyukai'}
+                        className="p-2 rounded-lg text-zinc-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-zinc-200/60 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+                      >
+                        <Trash2 size={14} aria-hidden="true" />
+                      </button>
+                      <Link
+                        to={`/proyek/${prj.slug || prj.id}`}
+                        aria-label={`Buka ${prj.title}`}
+                        className="p-1 text-zinc-400 group-hover:text-orange-700 dark:group-hover:text-orange-400"
+                      >
+                        <ChevronRight size={15} aria-hidden="true" />
+                      </Link>
                     </div>
-                    <ChevronRight size={15} className="text-zinc-400 shrink-0" aria-hidden="true" />
-                  </Link>
+                  </div>
                 ))}
               </div>
             </section>
