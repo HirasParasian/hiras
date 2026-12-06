@@ -3,6 +3,7 @@ import {
   getAuth,
   signInWithEmailAndPassword,
   signInWithPopup,
+  getRedirectResult,
   GoogleAuthProvider,
   signOut,
   onAuthStateChanged,

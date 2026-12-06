@@ -7,6 +7,7 @@ import {
   Sparkles,
   Music,
   Mic,
+  Search,
   Share2,
   Check,
   ChevronRight,
