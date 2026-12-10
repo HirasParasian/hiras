@@ -5,6 +5,25 @@ import { Music2, Upload } from 'lucide-react';
 import MidiPreview from '../components/MidiPreview';
 import { usePageSEO } from '../hooks/usePageSEO';
 
+function tidyNotes(notes) {
+  const sorted = [...notes].sort((a, b) => a.pitchMidi - b.pitchMidi || a.startTimeSeconds - b.startTimeSeconds);
+  const cleaned = [];
+
+  for (const note of sorted) {
+    const previous = cleaned[cleaned.length - 1];
+    const gap = previous && note.startTimeSeconds - (previous.startTimeSeconds + previous.durationSeconds);
+
+    if (previous?.pitchMidi === note.pitchMidi && gap >= 0 && gap <= 0.06) {
+      previous.durationSeconds = note.startTimeSeconds + note.durationSeconds - previous.startTimeSeconds;
+      previous.amplitude = Math.max(previous.amplitude, note.amplitude);
+    } else {
+      cleaned.push({ ...note });
+    }
+  }
+
+  return cleaned.filter((note) => note.durationSeconds >= 0.12);
+}
+
 export default function KoalaMidiPage() {
   usePageSEO({ title: 'Koala MIDI', description: 'Ubah rekaman instrumen menjadi MIDI.', url: 'https://www.hiras.my.id/koala-midi' });
   const [file, setFile] = useState(null);
@@ -42,7 +61,7 @@ export default function KoalaMidiPage() {
         allFrames.push(...frames);
         allOnsets.push(...onsets);
       }, (percent) => setProgress(Math.round(percent * 100)));
-      const notes = noteFramesToTime(outputToNotesPoly(allFrames, allOnsets));
+      const notes = tidyNotes(noteFramesToTime(outputToNotesPoly(allFrames, allOnsets)));
       notes.forEach((note) => track.addNote({ midi: note.pitchMidi, time: Math.max(0, note.startTimeSeconds), duration: note.durationSeconds, velocity: Math.min(1, Math.max(0.1, note.amplitude)) }));
       if (!track.notes.length) throw new Error('Tidak ada nada yang terdeteksi. Coba rekaman instrumen yang lebih jelas.');
       downloadUrl.current = URL.createObjectURL(new Blob([midi.toArray()], { type: 'audio/midi' }));
