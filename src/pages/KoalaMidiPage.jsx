@@ -41,10 +41,14 @@ export default function KoalaMidiPage() {
       const model = new BasicPitch(`${import.meta.env.BASE_URL}basic-pitch-model/model.json`);
       const midi = new Midi();
       const track = midi.addTrack();
+      const allFrames = [];
+      const allOnsets = [];
       await model.evaluateModel(mono, (frames, onsets) => {
-        const notes = noteFramesToTime(outputToNotesPoly(frames, onsets));
-        notes.forEach((note) => track.addNote({ midi: note.pitch_midi, time: Math.max(0, note.startTimeSeconds), duration: note.durationSeconds, velocity: Math.min(1, Math.max(0.1, note.amplitude)) }));
+        allFrames.push(...frames);
+        allOnsets.push(...onsets);
       }, (percent) => setProgress(Math.round(percent * 100)));
+      const notes = noteFramesToTime(outputToNotesPoly(allFrames, allOnsets));
+      notes.forEach((note) => track.addNote({ midi: note.pitchMidi, time: Math.max(0, note.startTimeSeconds), duration: note.durationSeconds, velocity: Math.min(1, Math.max(0.1, note.amplitude)) }));
       if (!track.notes.length) throw new Error('Tidak ada nada yang terdeteksi. Coba rekaman instrumen yang lebih jelas.');
       downloadUrl.current = URL.createObjectURL(new Blob([midi.toArray()], { type: 'audio/midi' }));
       setResult({ url: downloadUrl.current, count: track.notes.length });
