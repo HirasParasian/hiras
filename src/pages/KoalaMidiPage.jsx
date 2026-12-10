@@ -1,11 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { BasicPitch, noteFramesToTime, outputToNotesPoly } from '@spotify/basic-pitch';
 import { Midi } from '@tonejs/midi';
 import { Music2, Upload } from 'lucide-react';
 import MidiPreview from '../components/MidiPreview';
 import { usePageSEO } from '../hooks/usePageSEO';
 
-function tidyNotes(notes) {
+function tidyNotes(notes, minimumDuration) {
   const sorted = [...notes].sort((a, b) => a.pitchMidi - b.pitchMidi || a.startTimeSeconds - b.startTimeSeconds);
   const cleaned = [];
 
@@ -21,7 +21,7 @@ function tidyNotes(notes) {
     }
   }
 
-  return cleaned.filter((note) => note.durationSeconds >= 0.12);
+  return cleaned.filter((note) => note.durationSeconds >= minimumDuration);
 }
 
 export default function KoalaMidiPage() {
@@ -30,12 +30,23 @@ export default function KoalaMidiPage() {
   const [progress, setProgress] = useState(null);
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
-  const downloadUrl = useRef(null);
+  const [minimumDuration, setMinimumDuration] = useState(0.12);
+  const [prepared, setPrepared] = useState(null);
+  const filteredNotes = useMemo(() => result ? tidyNotes(result.notes, minimumDuration) : [], [result, minimumDuration]);
+
+  useEffect(() => {
+    if (!result) return;
+    const midi = new Midi();
+    const track = midi.addTrack();
+    filteredNotes.forEach((note) => track.addNote({ midi: note.pitchMidi, time: Math.max(0, note.startTimeSeconds), duration: note.durationSeconds, velocity: Math.min(1, Math.max(0.1, note.amplitude)) }));
+    const url = URL.createObjectURL(new Blob([midi.toArray()], { type: 'audio/midi' }));
+    setPrepared({ notes: track.notes.map((note) => ({ midi: note.midi, time: note.time, duration: note.duration, velocity: note.velocity })), url });
+    return () => URL.revokeObjectURL(url);
+  }, [result, filteredNotes]);
 
   function clearResult() {
-    if (downloadUrl.current) URL.revokeObjectURL(downloadUrl.current);
-    downloadUrl.current = null;
     setResult(null);
+    setPrepared(null);
     setError('');
   }
 
@@ -53,19 +64,15 @@ export default function KoalaMidiPage() {
         for (let i = 0; i < mono.length; i += 1) mono[i] += samples[i] / audio.numberOfChannels;
       }
       const model = new BasicPitch(`${import.meta.env.BASE_URL}basic-pitch-model/model.json`);
-      const midi = new Midi();
-      const track = midi.addTrack();
       const allFrames = [];
       const allOnsets = [];
       await model.evaluateModel(mono, (frames, onsets) => {
         allFrames.push(...frames);
         allOnsets.push(...onsets);
       }, (percent) => setProgress(Math.round(percent * 100)));
-      const notes = tidyNotes(noteFramesToTime(outputToNotesPoly(allFrames, allOnsets)));
-      notes.forEach((note) => track.addNote({ midi: note.pitchMidi, time: Math.max(0, note.startTimeSeconds), duration: note.durationSeconds, velocity: Math.min(1, Math.max(0.1, note.amplitude)) }));
-      if (!track.notes.length) throw new Error('Tidak ada nada yang terdeteksi. Coba rekaman instrumen yang lebih jelas.');
-      downloadUrl.current = URL.createObjectURL(new Blob([midi.toArray()], { type: 'audio/midi' }));
-      setResult({ url: downloadUrl.current, notes: track.notes.map((note) => ({ midi: note.midi, time: note.time, duration: note.duration, velocity: note.velocity })), duration: audio.duration });
+      const notes = noteFramesToTime(outputToNotesPoly(allFrames, allOnsets));
+      if (!notes.length) throw new Error('Tidak ada nada yang terdeteksi. Coba rekaman instrumen yang lebih jelas.');
+      setResult({ notes, duration: audio.duration });
     } catch (cause) {
       setError(cause.message || 'Transkripsi gagal. Coba file audio lain.');
     } finally {
@@ -89,10 +96,10 @@ export default function KoalaMidiPage() {
           <button type="button" onClick={transcribe} disabled={!file || progress !== null} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-orange-700 px-5 py-2 font-semibold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"><Upload size={18} aria-hidden="true" />{progress === null ? 'Ubah ke MIDI' : `Memproses ${progress}%`}</button>
           {progress !== null && <progress className="mt-4 block w-full accent-orange-700" value={progress} max="100" aria-label="Progres transkripsi" />}
           {error && <p role="alert" className="mt-5 text-sm text-red-700 dark:text-red-300">{error}</p>}
-          {result && <p className="mt-6 border-t border-zinc-200 pt-6 dark:border-zinc-700">Selesai. {result.notes.length} nada terdeteksi. Dengarkan dan periksa hasilnya di bawah.</p>}
+          {result && <div className="mt-6 border-t border-zinc-200 pt-6 dark:border-zinc-700"><label htmlFor="minimum-note" className="block font-medium">Saring nada pendek</label><select id="minimum-note" value={minimumDuration} onChange={(event) => setMinimumDuration(Number(event.target.value))} className="mt-2 min-h-11 rounded-lg border border-zinc-300 bg-white px-3 dark:border-zinc-600 dark:bg-zinc-800"><option value="0.06">Ringan · cocok untuk lagu cepat</option><option value="0.12">Sedang</option><option value="0.25">Kuat · hasil lebih bersih</option></select><p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300">{filteredNotes.length} nada ditampilkan. Pengaturan ini langsung mengubah pratinjau dan file MIDI.</p></div>}
         </>
       </section>
-      {result && <MidiPreview key={result.url} notes={result.notes} duration={result.duration} url={result.url} filename={`${file.name.replace(/\.[^.]+$/, '')}.mid`} />}
+      {prepared?.notes.length > 0 && <MidiPreview key={prepared.url} notes={prepared.notes} duration={result.duration} url={prepared.url} filename={`${file.name.replace(/\.[^.]+$/, '')}.mid`} />}
     </div>
   );
 }

@@ -123,7 +123,7 @@ export default function MidiPreview({ notes, duration, url, filename }) {
             })}
           </div>
           <div className="absolute inset-y-0" style={{ left: KEY_WIDTH, width: canvasWidth, backgroundImage: `linear-gradient(to right, rgba(120,113,108,.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,113,108,.16) 1px, transparent 1px)`, backgroundSize: `${PIXELS_PER_SECOND}px ${ROW_HEIGHT}px` }} onClick={(event) => seek((event.clientX - event.currentTarget.getBoundingClientRect().left) / PIXELS_PER_SECOND)} role="presentation">
-            {notes.map((note, index) => <div key={index} className="absolute rounded-sm bg-orange-700 dark:bg-orange-400" style={{ left: note.time * PIXELS_PER_SECOND, top: (highest - note.midi) * ROW_HEIGHT + 2, width: Math.max(2, note.duration * PIXELS_PER_SECOND), height: ROW_HEIGHT - 4 }} title={`Nada ${note.midi}, ${formatTime(note.time)}`} />)}
+            {notes.map((note, index) => <div key={index} className="absolute rounded-[2px] bg-orange-700 dark:bg-orange-400" style={{ left: note.time * PIXELS_PER_SECOND, top: (highest - note.midi) * ROW_HEIGHT + 2, width: note.duration * PIXELS_PER_SECOND, height: ROW_HEIGHT - 4 }} title={`Nada ${note.midi}, ${formatTime(note.time)}`} />)}
             <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-zinc-900 dark:bg-white" style={{ left: position * PIXELS_PER_SECOND }} />
           </div>
         </div>
