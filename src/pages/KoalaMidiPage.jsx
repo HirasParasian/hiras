@@ -33,7 +33,6 @@ export default function KoalaMidiPage() {
     try {
       context = new AudioContext({ sampleRate: 22050 });
       const audio = await context.decodeAudioData(await file.arrayBuffer());
-      if (audio.duration > 180) throw new Error('Pilih rekaman maksimal 3 menit agar pemrosesan di browser tetap lancar.');
       const mono = new Float32Array(audio.length);
       for (let channel = 0; channel < audio.numberOfChannels; channel += 1) {
         const samples = audio.getChannelData(channel);
@@ -77,7 +76,7 @@ export default function KoalaMidiPage() {
           <div className="mb-6 flex items-center gap-3"><Music2 className="text-orange-700 dark:text-orange-400" aria-hidden="true" /><h2 className="text-xl font-semibold">Audio ke MIDI</h2></div>
           <label htmlFor="midi-audio" className="block font-medium">Pilih rekaman audio</label>
           <input id="midi-audio" type="file" accept="audio/*,.mp3,.wav,.ogg,.m4a" onChange={(event) => { setFile(event.target.files?.[0] || null); clearResult(); }} className="mt-3 block w-full rounded-lg border border-zinc-300 p-3 text-sm file:mr-4 file:rounded-md file:border-0 file:bg-orange-100 file:px-3 file:py-2 file:font-semibold file:text-orange-900 dark:border-zinc-700 dark:file:bg-orange-950 dark:file:text-orange-200" />
-          <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300">Maksimal 3 menit. Pemrosesan berjalan di perangkatmu. Hasilnya dapat diedit di aplikasi musik.</p>
+          <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-300">Pemrosesan berjalan di perangkatmu. Rekaman panjang dapat membutuhkan waktu lebih lama. Hasilnya dapat diedit di aplikasi musik.</p>
           <button type="button" onClick={transcribe} disabled={!file || progress !== null} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-lg bg-orange-700 px-5 py-2 font-semibold text-white hover:bg-orange-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600"><Upload size={18} aria-hidden="true" />{progress === null ? 'Ubah ke MIDI' : `Memproses ${progress}%`}</button>
           {progress !== null && <progress className="mt-4 block w-full accent-orange-700" value={progress} max="100" aria-label="Progres transkripsi" />}
           {error && <p role="alert" className="mt-5 text-sm text-red-700 dark:text-red-300">{error}</p>}
