@@ -26,6 +26,7 @@ const routes = [
   'profil',
   'proyek',
   'fancam-list',
+  'koala-midi',
   'admin',
 ];
 
